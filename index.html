@@ -1042,7 +1042,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
         </div>
         <div class="sr-item">
           <strong>On-Prem Recalibration &amp; Rollback Lifecycle</strong>
-          <span>Bank data science teams recalibrate locally inside their VPC via <code>tabsense audit</code>; each exported <code>.btr</code> bundle pins an schema and lens digests for review; deployment and rollback procedures require local validation.</span>
+          <span>Bank data science teams recalibrate locally inside their VPC via <code>tabsense audit</code>; each exported <code>.btr</code> bundle pins schema and lens digests for review; deployment and rollback procedures require local validation.</span>
         </div>
       </div>
     </section>
@@ -1051,7 +1051,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
       <span class="sec-num">Section 04 · Development preview · Sidecar API &amp; Telemetry Schema</span>
       <h2>Localhost FastAPI + FastMCP Pod &amp; Data-minimized Column Contract</h2>
       <p class="sec-intro">
-        Run <code>core-btr</code> as a local development sidecar (<code>127.0.0.1:8000</code>; container testing pending) next to Java, Go, C++, or Python payment and auth services—or point <code>tabsense audit</code> at an anonymized CSV export.
+        Run <code>core-btr</code> as a local development sidecar (<code>127.0.0.1:8000</code>; container testing pending) next to Java, Go, C++, or Python payment and auth services—or point <code>tabsense audit</code> at a data-minimized CSV export.
       </p>
 
       <div class="tech-grid">
@@ -1072,6 +1072,18 @@ tabsense demo --json --audit-out banking-audit.json</pre>
           <p style="margin-top:0.7rem;font-family:var(--mono);font-size:0.78rem;">
             Public source &rarr; <a href="https://github.com/aizzia/core-btr" rel="noopener">github.com/aizzia/core-btr</a>
           </p>
+        </div>
+      </div>
+      <div class="cli-card" style="margin-top:1rem">
+        <div class="cli-header"><strong>Synthetic ARTIQ benchmark · fresh working directory</strong><button class="copy-btn" id="copyArtiqBtn" type="button">Copy</button></div>
+        <div class="cli-body">
+          <pre class="cli-pre" id="artiqSnippet">python -m make_mock_artiq
+python -m artiq_h5_to_csv --h5-dir mock_duke_h5 --out scans.csv
+tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
+  --label-col regime_tag --scarce-label scarce_aom_thermal_droop \
+  --novel-label novel_laser_unlock_spike --evaluation-bundle evaluation.btr \
+  --audit-out artiq-audit.json</pre>
+          <p class="cli-note">Run after installing the verified distribution. This generates 295 synthetic scans, replacing the generator's own mock_duke_h5 directory. No real laboratory data is used. The pooled control uses the same input views.</p>
         </div>
       </div>
     </section>
@@ -1654,8 +1666,9 @@ tabsense demo --json --audit-out banking-audit.json</pre>
       document.getElementById("replayWidget").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    document.getElementById("copyCliBtn").addEventListener("click", function () {
-      const text = document.getElementById("cliSnippet").innerText;
+    function copyCommand(buttonId, snippetId) {
+    document.getElementById(buttonId).addEventListener("click", function () {
+      const text = document.getElementById(snippetId).textContent;
       Promise.resolve().then(() => {
         if (!navigator.clipboard) throw new Error("Clipboard unavailable");
         return navigator.clipboard.writeText(text);
@@ -1665,10 +1678,14 @@ tabsense demo --json --audit-out banking-audit.json</pre>
         setTimeout(() => { this.textContent = orig; }, 1600);
       }).catch(() => {
         this.textContent = "Select & copy command";
-        const range = document.createRange(); range.selectNodeContents(document.getElementById("cliSnippet"));
+        const range = document.createRange(); range.selectNodeContents(document.getElementById(snippetId));
         const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
       });
     });
+
+    }
+    copyCommand("copyCliBtn", "cliSnippet");
+    copyCommand("copyArtiqBtn", "artiqSnippet");
 
     document.getElementById("themeToggle").addEventListener("click", function () {
       const body = document.body;
