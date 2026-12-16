@@ -1051,13 +1051,13 @@ tabsense demo --json --audit-out banking-audit.json</pre>
       <span class="sec-num">Section 04 · Development preview · Sidecar API &amp; Telemetry Schema</span>
       <h2>Localhost FastAPI + FastMCP Pod &amp; Data-minimized Column Contract</h2>
       <p class="sec-intro">
-        Run <code>core-btr</code> as a local development sidecar (<code>127.0.0.1:8000</code>; container testing pending) next to Java, Go, C++, or Python payment and auth services—or point <code>tabsense audit</code> at a data-minimized CSV export.
+        Run <code>core-btr</code> as a local development sidecar (<code>127.0.0.1:8000</code>; Linux ARM64 container verified) next to Java, Go, C++, or Python payment and auth services—or point <code>tabsense audit</code> at a data-minimized CSV export.
       </p>
 
       <div class="tech-grid">
         <div class="tech-box">
           <h3>1. Local preview</h3>
-          <p>The candidate provides the following local command after installation. The browser replay does not execute it. For REST and MCP, start the development service on localhost using <code>tabsense serve --host 127.0.0.1 --port 8000</code>; routes include <code>/health</code>, <code>/audit</code>, <code>/similar/{entity_id}</code>, <code>/match-window</code> and the streamable HTTP MCP mount <code>/mcp-server/mcp</code>. Do not expose an unauthenticated service. HTTP network transport and container testing remain pending.</p>
+          <p>The candidate provides the following local command after installation. The browser replay does not execute it. For REST and MCP, start the development service on localhost using <code>tabsense serve --host 127.0.0.1 --port 8000</code>; routes include <code>/health</code>, <code>/audit</code>, <code>/similar/{entity_id}</code>, <code>/match-window</code> and the streamable HTTP MCP mount <code>/mcp-server/mcp</code>. Do not expose an unauthenticated service. The release candidate was tested over real localhost HTTP from a non-root Linux ARM64 Docker container: REST health, audit, retrieval, invalid input handling, and all three MCP tools passed their smoke tests. This is not a production security validation.</p>
           <pre class="topology-pre">tabsense demo --audit-out sr11_7_audit_artifact.json</pre>
         </div>
         <div class="tech-box">
@@ -1072,6 +1072,17 @@ tabsense demo --json --audit-out banking-audit.json</pre>
           <p style="margin-top:0.7rem;font-family:var(--mono);font-size:0.78rem;">
             Public source &rarr; <a href="https://github.com/aizzia/core-btr" rel="noopener">github.com/aizzia/core-btr</a>
           </p>
+        </div>
+      </div>
+      <div class="cli-card" style="margin-top:1rem">
+        <div class="cli-header"><strong>Docker · release candidate source checkout</strong><button class="copy-btn" id="copyDockerBtn" type="button">Copy</button></div>
+        <div class="cli-body">
+          <pre class="cli-pre" id="dockerSnippet">docker build -t core-btr:0.2.0-candidate .
+docker run --rm --network none core-btr:0.2.0-candidate id
+docker run --rm --network none core-btr:0.2.0-candidate demo --audit-out '' --json
+# Separate localhost REST/MCP service (not network=none):
+docker run --rm -p 127.0.0.1:8000:8000 core-btr:0.2.0-candidate</pre>
+          <p class="cli-note">Build from the matching candidate source, not the older public main. Building may download dependencies. The batch demonstration was verified with Docker network isolation and UID 10001; a separate HTTP smoke test used a dynamically assigned loopback port. Publishing a localhost port does not restrict outbound networking. Do not expose this unauthenticated development service.</p>
         </div>
       </div>
       <div class="cli-card" style="margin-top:1rem">
@@ -1100,7 +1111,7 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
             Required for chartered financial institutions and organizations with &ge;100 workers or &ge;$1M (2019 CPI-adjusted) annual revenue. Flat annual per-pod license sized by rail throughput—deployed inside your VPC or bare-metal Artifactory with commercial terms per agreement.
           </p>
           <ul class="plain-list">
-            <li>Candidate Python wheel; container under verification (<code>core-btr/safe-bundle-v2</code>, zero pickle)</li>
+            <li>Candidate Python wheel; verified non-root Docker build (<code>core-btr/safe-bundle-v2</code>, zero pickle)</li>
             <li>Technical audit artifact and calibration support</li>
             <li>Direct principal engineering &amp; licensing: <a href="mailto:engineering@tabsense.io">engineering@tabsense.io</a></li>
           </ul>
@@ -1841,6 +1852,7 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
     }
     copyCommand("copyCliBtn", "cliSnippet");
     copyCommand("copyArtiqBtn", "artiqSnippet");
+    copyCommand("copyDockerBtn", "dockerSnippet");
 
     document.getElementById("themeToggle").addEventListener("click", function () {
       const body = document.body;
