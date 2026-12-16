@@ -1,0 +1,692 @@
+{
+  "release": "core-btr 0.2.0",
+  "date": "2026-12-16",
+  "evidence_type": "synthetic local CPU experiments from clean public PyPI install, not real-world performance",
+  "environment": {
+    "host": "Apple M5",
+    "os": "macOS 27.2.1",
+    "architecture": "arm64",
+    "python": "3.12.16",
+    "dependency_versions": [
+      {
+        "name": "aiofile",
+        "version": "3.14.0"
+      },
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "beartype",
+        "version": "0.23.1"
+      },
+      {
+        "name": "cachetools",
+        "version": "8.0.5"
+      },
+      {
+        "name": "caio",
+        "version": "1.0.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "core-btr",
+        "version": "0.2.0"
+      },
+      {
+        "name": "cryptography",
+        "version": "51.0.1"
+      },
+      {
+        "name": "cyclopts",
+        "version": "5.7.6"
+      },
+      {
+        "name": "dnspython",
+        "version": "2.9.2"
+      },
+      {
+        "name": "docstring_parser",
+        "version": "0.18.0"
+      },
+      {
+        "name": "email-validator",
+        "version": "2.4.0"
+      },
+      {
+        "name": "exceptiongroup",
+        "version": "1.3.2"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.168.1"
+      },
+      {
+        "name": "fastmcp",
+        "version": "4.2.10"
+      },
+      {
+        "name": "fastmcp-slim",
+        "version": "4.2.10"
+      },
+      {
+        "name": "filelock",
+        "version": "4.6.1"
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0"
+      },
+      {
+        "name": "griffelib",
+        "version": "2.4.1"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "h5py",
+        "version": "3.16.0"
+      },
+      {
+        "name": "httpcore2",
+        "version": "2.18.1"
+      },
+      {
+        "name": "httpx2",
+        "version": "2.18.1"
+      },
+      {
+        "name": "idna",
+        "version": "3.22"
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6"
+      },
+      {
+        "name": "joserfc",
+        "version": "1.8.0"
+      },
+      {
+        "name": "jsonref",
+        "version": "1.1.0"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-path",
+        "version": "0.5.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "markdown-it-py",
+        "version": "4.4.0"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4"
+      },
+      {
+        "name": "mcp",
+        "version": "2.3.0"
+      },
+      {
+        "name": "mcp-types",
+        "version": "2.3.0"
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      },
+      {
+        "name": "networkx",
+        "version": "3.7"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "openapi-pydantic",
+        "version": "0.6.0"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.46.1"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pandas",
+        "version": "3.1.2"
+      },
+      {
+        "name": "pathable",
+        "version": "0.6.0"
+      },
+      {
+        "name": "pip",
+        "version": "26.2.2"
+      },
+      {
+        "name": "platformdirs",
+        "version": "4.15.1"
+      },
+      {
+        "name": "py-key-value-aio",
+        "version": "0.5.0"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "pydantic-settings",
+        "version": "2.16.4"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "PyJWT",
+        "version": "2.15.1"
+      },
+      {
+        "name": "pyperclip",
+        "version": "1.11.0"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0"
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.4"
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.34"
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.5"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "rich",
+        "version": "15.0.0"
+      },
+      {
+        "name": "rich-rst",
+        "version": "2.2.0"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.9.1"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "setuptools",
+        "version": "84.2.1"
+      },
+      {
+        "name": "sse-starlette",
+        "version": "4.0.1"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0"
+      },
+      {
+        "name": "sympy",
+        "version": "1.14.0"
+      },
+      {
+        "name": "torch",
+        "version": "2.15.0"
+      },
+      {
+        "name": "truststore",
+        "version": "0.10.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      },
+      {
+        "name": "uncalled-for",
+        "version": "0.7.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.58.0"
+      },
+      {
+        "name": "watchfiles",
+        "version": "1.3.0"
+      },
+      {
+        "name": "websockets",
+        "version": "17.4"
+      }
+    ]
+  },
+  "public_artifacts": [
+    {
+      "filename": "core_btr-0.2.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/31/09/ca5d18a67c5077c8447cbcb575f914bde9e41567060607f68751c37b33ec/core_btr-0.2.0-py3-none-any.whl",
+      "sha256": "352ae6bfb81221cfc346f8d79bfd7a03dfaa1f30176da47bd0edd02be8173cfc",
+      "size": 2084301,
+      "byte_identical": true,
+      "yanked": false
+    },
+    {
+      "filename": "core_btr-0.2.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/60/56/e25c8b3943fe5242a6c23f9d5f3dbb1898581f146567d91c5426f233e019/core_btr-0.2.0.tar.gz",
+      "sha256": "f35628373a53af1bfbdcd753b04fd1cf4ffbc028c1876c85355780eac624d48b",
+      "size": 2086133,
+      "byte_identical": true,
+      "yanked": false
+    }
+  ],
+  "source_tag": "v0.2.0",
+  "source_commit": "1318aa79b9841c6e8d30b02d5e77335573e31d22",
+  "commands": {
+    "install": "python -m pip install core-btr==0.2.0",
+    "banking": "tabsense demo --json --audit-out banking-audit.json",
+    "artiq": [
+      "python -m make_mock_artiq",
+      "python -m artiq_h5_to_csv --h5-dir mock_duke_h5 --out scans.csv",
+      "tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts --label-col regime_tag --scarce-label scarce_aom_thermal_droop --novel-label novel_laser_unlock_spike --evaluation-bundle evaluation.btr --audit-out artiq-audit.json"
+    ]
+  },
+  "banking": {
+    "metrics": {
+      "ordinary_correct": 374,
+      "ordinary_returned": 374,
+      "ordinary_requested": 400,
+      "ordinary_returned_precision": 1.0,
+      "ordinary_p_at_10": 0.935,
+      "ordinary_false_hits": 0,
+      "ordinary_missing_slots": 26,
+      "ordinary_empty_queries": 0,
+      "ordinary_coverage": 0.935,
+      "synthetic_seed": 2026,
+      "split_seed": 42,
+      "pooled_knn_correct": 400,
+      "pooled_knn_requested": 400,
+      "pooled_knn_p_at_10": 1.0,
+      "pooled_knn_novel_refused": 0,
+      "scarce_pass": 5,
+      "scarce_total": 5,
+      "novel_refused": 10,
+      "novel_total": 10,
+      "mean_live_cpu_ms": 7.591,
+      "p95_live_cpu_ms": 7.905,
+      "live_latency": {
+        "samples": 60,
+        "mean_ms": 7.591,
+        "median_ms": 7.588,
+        "p95_ms": 7.905,
+        "p99_ms": 8.021,
+        "raw_ms": [
+          7.606125,
+          7.392791,
+          7.441459,
+          7.663458,
+          7.837208,
+          7.399875,
+          7.845333,
+          7.834,
+          7.431167,
+          7.647875,
+          7.68225,
+          7.744167,
+          7.851167,
+          7.504,
+          7.53775,
+          7.684875,
+          7.381833,
+          7.7125,
+          7.965917,
+          7.475,
+          7.812708,
+          7.455459,
+          7.894875,
+          7.458042,
+          7.569208,
+          7.353666,
+          7.253791,
+          7.723375,
+          7.796208,
+          7.802458,
+          7.382666,
+          7.5515,
+          7.359625,
+          7.747292,
+          7.526792,
+          7.463209,
+          7.366417,
+          7.22475,
+          7.297583,
+          7.71125,
+          7.2095,
+          7.90175,
+          7.756292,
+          7.530958,
+          7.522417,
+          7.579125,
+          7.3,
+          7.626041,
+          7.674,
+          7.637458,
+          7.245,
+          7.506333,
+          7.269833,
+          7.698709,
+          7.39275,
+          7.976292,
+          7.5975,
+          7.674917,
+          7.873166,
+          8.086167
+        ],
+        "repeats_per_window": 10,
+        "warmups_per_window": 3,
+        "windows": [
+          {
+            "cohort": "authorized_customer_agent",
+            "entity": "author_008"
+          },
+          {
+            "cohort": "corporate_zba_sweep",
+            "entity": "corpor_001"
+          },
+          {
+            "cohort": "human_retail_session",
+            "entity": "human__013"
+          },
+          {
+            "cohort": "iso8583_card_test_burst",
+            "entity": "iso858_009"
+          },
+          {
+            "cohort": "novel_disguised_ato_dropout",
+            "entity": "novel__000"
+          },
+          {
+            "cohort": "scarce_open_banking_sync",
+            "entity": "scarce_000"
+          }
+        ],
+        "top_k": 10
+      },
+      "index_query_latency": {
+        "samples": 55,
+        "mean_ms": 0.101,
+        "median_ms": 0.1,
+        "p95_ms": 0.119,
+        "p99_ms": 0.175,
+        "raw_ms": [
+          0.23820798378437757,
+          0.12095808051526546,
+          0.11916703078895807,
+          0.10458298493176699,
+          0.1064579701051116,
+          0.10254199150949717,
+          0.10120798833668232,
+          0.10141695383936167,
+          0.10012497659772635,
+          0.1045420067384839,
+          0.10370800737291574,
+          0.1027500256896019,
+          0.10145909618586302,
+          0.10104198008775711,
+          0.10054197628051043,
+          0.09958294685930014,
+          0.09458407294005156,
+          0.10112498421221972,
+          0.09229197166860104,
+          0.09983393829315901,
+          0.11200003791600466,
+          0.10470801498740911,
+          0.10437495075166225,
+          0.09999994654208422,
+          0.1004580408334732,
+          0.10604097042232752,
+          0.10066700633615255,
+          0.09654194582253695,
+          0.1028749393299222,
+          0.09870901703834534,
+          0.10616704821586609,
+          0.10075001046061516,
+          0.09970797691494226,
+          0.09883299935609102,
+          0.10033289436250925,
+          0.09870901703834534,
+          0.09949994273483753,
+          0.0968750100582838,
+          0.09770807810127735,
+          0.09608408436179161,
+          0.08587492629885674,
+          0.08324999362230301,
+          0.0815410166978836,
+          0.0801669666543603,
+          0.07979199290275574,
+          0.07833307608962059,
+          0.077415956184268,
+          0.07666705641895533,
+          0.08529191836714745,
+          0.12008391786366701,
+          0.10741595178842545,
+          0.10516704060137272,
+          0.0991669949144125,
+          0.10000006295740604,
+          0.10083394590765238
+        ]
+      }
+    },
+    "artifact_schema": "tabsense/sr11-7-audit/v1",
+    "bundle_sha256": "9a180e7f8b8013855c49dc7863ecbc49a07fd865edce644af0f706dfa2e65dca"
+  },
+  "artiq": {
+    "synthetic_runs": 295,
+    "synthetic_rows": 11800,
+    "verification_summary": {
+      "suite": "local_csv",
+      "split_seed": 42,
+      "epochs": 35,
+      "comparisons": {
+        "Core BTR": {
+          "queries": 42,
+          "correct": 417,
+          "returned": 417,
+          "requested": 420,
+          "empty": 0,
+          "false_matches": 0,
+          "missing_slots": 3,
+          "coverage": 0.9928571428571429,
+          "precision_at_k": 0.9928571428571429,
+          "precision_returned": 1.0
+        },
+        "Pooled-view nearest neighbors": {
+          "queries": 42,
+          "correct": 412,
+          "returned": 420,
+          "requested": 420,
+          "empty": 0,
+          "false_matches": 8,
+          "missing_slots": 0,
+          "coverage": 1.0,
+          "precision_at_k": 0.9809523809523809,
+          "precision_returned": 0.9809523809523809
+        }
+      },
+      "scarcity": {
+        "passed": 4,
+        "total": 5
+      },
+      "novel_refusal": {
+        "passed": 10,
+        "total": 10
+      },
+      "live_latency": {
+        "samples": 50,
+        "mean_ms": 7.533,
+        "median_ms": 7.524,
+        "p95_ms": 7.851,
+        "p99_ms": 7.955,
+        "raw_ms": [
+          7.346208,
+          7.700584,
+          7.74125,
+          7.514333,
+          7.37075,
+          7.724125,
+          7.606666,
+          7.369,
+          7.413875,
+          7.64275,
+          7.533042,
+          7.349459,
+          7.543167,
+          7.733,
+          7.5015,
+          7.86625,
+          7.561042,
+          7.305667,
+          7.46975,
+          7.53375,
+          7.458833,
+          7.452375,
+          7.552458,
+          8.040625,
+          7.344083,
+          7.543958,
+          7.430583,
+          7.412583,
+          7.577459,
+          7.651042,
+          7.643083,
+          7.378333,
+          7.750958,
+          7.449708,
+          7.662584,
+          7.348333,
+          7.7865,
+          7.48925,
+          7.836042,
+          7.3915,
+          7.447667,
+          7.313875,
+          7.633,
+          7.572708,
+          7.239084,
+          7.558583,
+          7.292667,
+          7.240041,
+          7.862917,
+          7.461375
+        ],
+        "repeats_per_window": 10,
+        "warmups_per_window": 3,
+        "windows": [
+          {
+            "cohort": "healthy_rabi_flop",
+            "entity": "rid_50008"
+          },
+          {
+            "cohort": "midscan_ion_loss_dark",
+            "entity": "rid_50171"
+          },
+          {
+            "cohort": "novel_laser_unlock_spike",
+            "entity": "rid_50283"
+          },
+          {
+            "cohort": "ramsey_60hz_bfield_drift",
+            "entity": "rid_50086"
+          },
+          {
+            "cohort": "scarce_aom_thermal_droop",
+            "entity": "rid_50258"
+          }
+        ],
+        "top_k": 10
+      }
+    },
+    "artifact_schema": "tabsense/sr11-7-audit/v1",
+    "bundle_sha256": "bbedc85a83fb292f1c0799a9b495183f9297a6f9f9093d546dcae3b971fd8fa2"
+  },
+  "checks": {
+    "public_downloads_byte_identical": true,
+    "pip_check": "PASS",
+    "installed_unit_tests": "7/7 PASS",
+    "in_process_REST_and_MCP": "PASS"
+  },
+  "limitations": [
+    "Synthetic retrieval labels only; not fraud outcome accuracy, regulatory compliance, authorization policy, real laboratory outcomes or production readiness.",
+    "CPU query wall time includes live query path but excludes network/service transport; no speed guarantee.",
+    "ARTIQ scarcity 4/5 and banking pooled control 400/400: report limitations as observed.",
+    "PyPI resolves dependencies at installation time; these are observed versions, not a lockfile."
+  ]
+}

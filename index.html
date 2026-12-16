@@ -818,7 +818,7 @@
     <div class="container nav-bar">
       <div class="brand">
         <span>tabsense // core-btr</span>
-        <span class="brand-tag">core-btr v0.2.0 · Candidate</span>
+        <span class="brand-tag">core-btr v0.2.0</span>
       </div>
       <nav class="nav-links" aria-label="Primary Specification Navigation">
         <a href="#demo">20s Replay</a>
@@ -869,7 +869,7 @@
 
           <div class="cli-card">
             <div class="cli-header">
-              <strong>Release candidate · Synthetic banking benchmark</strong>
+              <strong>Install &amp; run · Synthetic banking benchmark</strong>
               <button class="copy-btn" id="copyCliBtn" type="button">Copy</button>
             </div>
             <div class="cli-body">
@@ -877,13 +877,13 @@
 source .venv/bin/activate
 python -m pip install core-btr==0.2.0
 tabsense demo --json --audit-out banking-audit.json</pre>
-              <p class="cli-note" id="cliNote">Release candidate instructions; publish this site only after the package and this exact command are independently verified on PyPI. Setup downloads dependencies. Runtime uses synthetic data. <a href="https://github.com/aizzia/core-btr">Source repository</a> · Planned <a href="https://github.com/aizzia/core-btr/releases/tag/v0.2.0">v0.2.0 release</a> (not published).</p>
+              <p class="cli-note" id="cliNote">Verified from a clean Python 3.12 environment using the public PyPI package. Setup downloads dependencies; the benchmark uses synthetic data. <a href="https://pypi.org/project/core-btr/0.2.0/">PyPI v0.2.0</a> · <a href="https://github.com/aizzia/core-btr">Source repository</a> · <a href="https://github.com/aizzia/core-btr/releases/tag/v0.2.0">GitHub release &amp; checksums</a>.</p>
             </div>
           </div>
         </div>
 
         <div class="replay-box" id="replayWidget" aria-label="20-Second Interactive Rail Replay">
-          <p class="cli-note" style="padding:0 1rem">Recorded synthetic replay · These four windows and engine responses were captured from the candidate wheel. The legacy behaviors are illustrative, not measurements. Your browser does not run inference.</p>
+          <p class="cli-note" style="padding:0 1rem">Recorded synthetic replay · These four windows and engine responses were recorded from the verified local build before publication; the released wheel is byte-identical. The legacy behaviors are illustrative, not measurements. Your browser does not run inference.</p>
           <div class="replay-top">
             <div class="replay-controls">
               <button class="play-btn" id="playToggleBtn" type="button">&#9646;&#9646; Pause 20s Replay</button>
@@ -1001,7 +1001,8 @@ tabsense demo --json --audit-out banking-audit.json</pre>
       <span class="sec-num">Section 02 · Empirical &amp; Reproducible Benchmarks</span>
       <h2>Benchmark results and test conditions</h2>
       <p class="sec-intro">Synthetic retrieval evidence only. Correct/requested measures coverage-adjusted precision; correct/returned measures precision of the selected results. These experiments do not establish fraud detection, real laboratory performance, or regulatory compliance. The equally informed pooled control returns ten nearest neighbors by design and has no refusal threshold.</p>
-      <div class="subhead-mono">Synthetic results · local wheel run, macOS ARM64 CPU, Python 3.12</div>
+      <div class="subhead-mono">Synthetic results · clean public PyPI install, macOS ARM64 CPU, Python 3.12</div>
+      <p class="cli-note">Reproduced December 16, 2026. <a href="evidence/public-verification-v0.2.0.json">Machine-readable public-install verification</a> · <a href="https://github.com/aizzia/core-btr/releases/tag/v0.2.0">Earlier local-wheel and Docker benchmark evidence</a>. CPU query timings exclude HTTP transport and are not guarantees.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -1021,15 +1022,15 @@ tabsense demo --json --audit-out banking-audit.json</pre>
               <td class="mono-cell">Pooled K-NN: 400 / 400 (0/10 refused)</td>
               <td class="mono-cell"><span class="status-pass">5 / 5</span> unpadded</td>
               <td class="mono-cell"><span class="status-pass">10 / 10</span> EMPTY_BELOW_CUTOFF</td>
-              <td class="mono-cell">8.347 ms mean · 8.416 median · 9.036 p95 · 9.164 p99 (60 calls; wheel test)</td>
+              <td class="mono-cell">7.591 ms mean · 7.588 median · 7.905 p95 · 8.021 p99 (60 calls; public install)</td>
             </tr>
             <tr>
-              <td><strong><code>csv_shootout.py</code> (Seed-42 ARTIQ Split)</strong><br><span style="color:var(--muted);font-size:0.78rem;">90-entity eval index · 295 total synthetic runs</span></td>
+              <td><strong><code>tabsense audit</code> (Seed-42 ARTIQ Split)</strong><br><span style="color:var(--muted);font-size:0.78rem;">90-entity eval index · 295 total synthetic runs</span></td>
               <td class="mono-cell"><span class="status-pass">417 / 420 requested</span> (99.3%) · 417 / 417 returned · 3 missing · 0 false</td>
               <td class="mono-cell">Pooled: 412/420</td>
               <td class="mono-cell"><span class="status-pass">4 / 5</span> unpadded</td>
               <td class="mono-cell"><span class="status-pass">10 / 10</span> EMPTY_BELOW_CUTOFF</td>
-              <td class="mono-cell">7.769 ms mean · 7.738 median · 8.243 p95 · 8.433 p99 (50 calls; wheel test)</td>
+              <td class="mono-cell">7.533 ms mean · 7.524 median · 7.851 p95 · 7.955 p99 (50 calls; public install)</td>
             </tr>
           </tbody>
         </table>
@@ -1046,7 +1047,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
       <div class="sr-grid">
         <div class="sr-item">
           <strong>Machine-Verifiable Audit JSON</strong>
-          <span>The candidate demo writes <code>sr11_7_audit_artifact.json</code> (the candidate server also supports <code>GET /audit</code>) containing schema SHA-256 digests, admitted/rejected lenses, Spearman rank bounds, and hardest-impostor <code>&tau;</code> cutoffs.</span>
+          <span>The released demo writes <code>sr11_7_audit_artifact.json</code> (the local server also supports <code>GET /audit</code>) containing schema SHA-256 digests, admitted/rejected lenses, Spearman rank bounds, and hardest-impostor <code>&tau;</code> cutoffs.</span>
         </div>
         <div class="sr-item">
           <strong>View-native Contrastive Training</strong>
@@ -1054,7 +1055,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
         </div>
         <div class="sr-item">
           <strong>Frozen Weights &amp; Pickle-Free Bundles</strong>
-          <span>Candidate bundles serialize schema/audit JSON plus raw NumPy arrays (<code>allow_pickle=False</code>) in <code>core-btr/safe-bundle-v2</code> and verify <code>core-btr/lens-v1</code> SHA-256 tensor hashes on cold start.</span>
+          <span>Model bundles serialize schema/audit JSON plus raw NumPy arrays (<code>allow_pickle=False</code>) in <code>core-btr/safe-bundle-v2</code> and verify <code>core-btr/lens-v1</code> SHA-256 tensor hashes on cold start.</span>
         </div>
         <div class="sr-item">
           <strong>Python Socket Guard</strong>
@@ -1081,7 +1082,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
       <div class="tech-grid">
         <div class="tech-box">
           <h3>1. Local preview</h3>
-          <p>The candidate provides the following local command after installation. The browser replay does not execute it. For REST and MCP, start the development service on localhost using <code>tabsense serve --host 127.0.0.1 --port 8000</code>; routes include <code>/health</code>, <code>/audit</code>, <code>/similar/{entity_id}</code>, <code>/match-window</code> and the streamable HTTP MCP mount <code>/mcp-server/mcp</code>. Do not expose an unauthenticated service. The release candidate was tested over real localhost HTTP from a non-root Linux ARM64 Docker container: REST health, audit, retrieval, invalid input handling, and all three MCP tools passed their smoke tests. This is not a production security validation.</p>
+          <p>The released CLI provides the following local command after installation. The browser replay does not execute it. For REST and MCP, start the development service on localhost using <code>tabsense serve --host 127.0.0.1 --port 8000</code>; routes include <code>/health</code>, <code>/audit</code>, <code>/similar/{entity_id}</code>, <code>/match-window</code> and the streamable HTTP MCP mount <code>/mcp-server/mcp</code>. Do not expose an unauthenticated service. The byte-identical release candidate source was tested over real localhost HTTP from a non-root Linux ARM64 Docker container: REST health, audit, retrieval, invalid input handling, and all three MCP tools passed their smoke tests. This is not a production security validation.</p>
           <pre class="topology-pre">tabsense demo --audit-out sr11_7_audit_artifact.json</pre>
         </div>
         <div class="tech-box">
@@ -1099,14 +1100,16 @@ tabsense demo --json --audit-out banking-audit.json</pre>
         </div>
       </div>
       <div class="cli-card" style="margin-top:1rem">
-        <div class="cli-header"><strong>Docker · release candidate source checkout</strong><button class="copy-btn" id="copyDockerBtn" type="button">Copy</button></div>
+        <div class="cli-header"><strong>Docker · tagged release source checkout</strong><button class="copy-btn" id="copyDockerBtn" type="button">Copy</button></div>
         <div class="cli-body">
-          <pre class="cli-pre" id="dockerSnippet">docker build -t core-btr:0.2.0-candidate .
-docker run --rm --network none core-btr:0.2.0-candidate id
-docker run --rm --network none core-btr:0.2.0-candidate demo --audit-out '' --json
+          <pre class="cli-pre" id="dockerSnippet">git clone --branch v0.2.0 --single-branch https://github.com/aizzia/core-btr.git core-btr-v0.2.0
+cd core-btr-v0.2.0
+docker build -t core-btr:0.2.0 .
+docker run --rm --network none core-btr:0.2.0 id
+docker run --rm --network none core-btr:0.2.0 demo --audit-out '' --json
 # Separate localhost REST/MCP service (not network=none):
-docker run --rm -p 127.0.0.1:8000:8000 core-btr:0.2.0-candidate</pre>
-          <p class="cli-note">Build from the matching candidate source, not the older public main. Building may download dependencies. The batch demonstration was verified with Docker network isolation and UID 10001; a separate HTTP smoke test used a dynamically assigned loopback port. Publishing a localhost port does not restrict outbound networking. Do not expose this unauthenticated development service.</p>
+docker run --rm -p 127.0.0.1:8000:8000 core-btr:0.2.0</pre>
+          <p class="cli-note">The published tag has the identical source tree to the verified Docker build. Run in a fresh directory. Building may download dependencies. The batch demonstration was verified with Docker network isolation and UID 10001; a separate HTTP smoke test used a dynamically assigned loopback port. Publishing a localhost port does not restrict outbound networking. Do not expose this unauthenticated development service.</p>
         </div>
       </div>
       <div class="cli-card" style="margin-top:1rem">
@@ -1118,7 +1121,7 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
   --label-col regime_tag --scarce-label scarce_aom_thermal_droop \
   --novel-label novel_laser_unlock_spike --evaluation-bundle evaluation.btr \
   --audit-out artiq-audit.json</pre>
-          <p class="cli-note">Run after installing the verified distribution. This generates 295 synthetic scans, replacing the generator's own mock_duke_h5 directory. No real laboratory data is used. The pooled control uses the same input views.</p>
+          <p class="cli-note">Run in a fresh working directory after installing the released PyPI distribution. This generates 295 synthetic scans, replacing the generator's own mock_duke_h5 directory. No real laboratory data is used. The pooled control uses the same input views.</p>
         </div>
       </div>
     </section>
@@ -1135,7 +1138,7 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
             Required for chartered financial institutions and organizations with &ge;100 workers or &ge;$1M (2019 CPI-adjusted) annual revenue. Flat annual per-pod license sized by rail throughput—deployed inside your VPC or bare-metal Artifactory with commercial terms per agreement.
           </p>
           <ul class="plain-list">
-            <li>Candidate Python wheel; verified non-root Docker build (<code>core-btr/safe-bundle-v2</code>, zero pickle)</li>
+            <li>Released Python wheel; verified non-root Docker build (<code>core-btr/safe-bundle-v2</code>, zero pickle)</li>
             <li>Technical audit artifact and calibration support</li>
             <li>Direct principal engineering &amp; licensing: <a href="mailto:engineering@tabsense.io">engineering@tabsense.io</a></li>
           </ul>
