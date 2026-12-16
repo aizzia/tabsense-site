@@ -861,7 +861,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
         </div>
 
         <div class="replay-box" id="replayWidget" aria-label="20-Second Interactive Rail Replay">
-          <p class="cli-note" style="padding:0 1rem">Illustrative replay · The four windows, verdicts and timings are saved examples. Your browser plays them back without running inference.</p>
+          <p class="cli-note" style="padding:0 1rem">Recorded synthetic replay · These four windows and engine responses were captured from the candidate wheel. The legacy behaviors are illustrative, not measurements. Your browser does not run inference.</p>
           <div class="replay-top">
             <div class="replay-controls">
               <button class="play-btn" id="playToggleBtn" type="button">&#9646;&#9646; Pause 20s Replay</button>
@@ -870,7 +870,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
             <div class="replay-counters">
               <span>Synthetic examples</span>
               <span>Unseen ATO Refused: <strong>10/10</strong></span>
-              <span>Example CPU: <strong id="cpuCounter">6.92 ms</strong></span>
+              <span>Example CPU: <strong id="cpuCounter">8.65 ms</strong></span>
             </div>
           </div>
           <div class="progress-track"><div class="progress-fill" id="replayProgress"></div></div>
@@ -916,7 +916,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
             </table>
 
             <div class="lens-header">
-              <span>64-D ORTHOGONAL LENS CONTRIBUTIONS (TOP CANDIDATE VS. CALIBRATED &tau; = 0.6979)</span>
+              <span>64-D LENS CONTRIBUTIONS (TOP RETURNED CANDIDATE)</span>
               <span id="scoreSummary"></span>
             </div>
             <div class="lens-list" id="lensBars"></div>
@@ -997,7 +997,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
               <td class="mono-cell">Pooled K-NN: 400 / 400 (0/10 refused)</td>
               <td class="mono-cell"><span class="status-pass">5 / 5</span> unpadded</td>
               <td class="mono-cell"><span class="status-pass">10 / 10</span> EMPTY_BELOW_CUTOFF</td>
-              <td class="mono-cell">7.502 ms mean · 7.500 median · 7.787 p95 · 7.856 p99 (60 calls; wheel test)</td>
+              <td class="mono-cell">8.347 ms mean · 8.416 median · 9.036 p95 · 9.164 p99 (60 calls; wheel test)</td>
             </tr>
             <tr>
               <td><strong><code>csv_shootout.py</code> (Seed-42 ARTIQ Split)</strong><br><span style="color:var(--muted);font-size:0.78rem;">90-entity eval index · 295 total synthetic runs</span></td>
@@ -1005,7 +1005,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
               <td class="mono-cell">Pooled: 412/420</td>
               <td class="mono-cell"><span class="status-pass">4 / 5</span> unpadded</td>
               <td class="mono-cell"><span class="status-pass">10 / 10</span> EMPTY_BELOW_CUTOFF</td>
-              <td class="mono-cell">7.741 ms mean · 7.723 median · 8.200 p95 · 8.337 p99 (50 calls; wheel test)</td>
+              <td class="mono-cell">7.769 ms mean · 7.738 median · 8.243 p95 · 8.433 p99 (50 calls; wheel test)</td>
             </tr>
           </tbody>
         </table>
@@ -1170,171 +1170,326 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
 
   <script>
     const CASES = {
-      agent: {
-        order: 1,
-        cpuMs: "6.92 ms",
-        legacyBadge: "FALSE CUSTOMER LOCKOUT",
-        legacyClass: "badge-fail",
-        legacySub: "A hypothetical rule could flag dom_ev=0.0; no WAF was tested.",
-        btrBadge: "OK · STAGE 1 ALLOW (5 TWINS)",
-        btrClass: "badge-pass",
-        btrSub: "Matched regime: authorized_customer_agent (example match).",
-        scoreSummary: "Weighted Cos: 0.9906 | Tau: 0.6979",
-        rows: [
-          { dt: "0", ch: "web_chrome / token_refresh", pos: "90_api", amt: "0.00", dom: "0" },
-          { dt: "240", ch: "web_chrome / acct_summary", pos: "90_api", amt: "0.00", dom: "0" },
-          { dt: "255", ch: "web_chrome / bill_schedule", pos: "90_api", amt: "145.20", dom: "0" },
-          { dt: "248", ch: "web_chrome / logout", pos: "90_api", amt: "0.00", dom: "0" }
-        ],
-        lenses: [
-          { name: "zero_vs_null", val: 1.0000 },
-          { name: "how_scale", val: 0.9980 },
-          { name: "who_roles", val: 0.9926 },
-          { name: "role_value_binding", val: 0.9901 },
-          { name: "seasonal_phase", val: 0.3702 }
-        ],
-        json: `{
-  "status": "OK",
-  "admitted_sense_count": 5,
-  "tau_cutoff": 0.6979,
-  "count": 5,
-  "matches": [
-    {
-      "entity_id": "author_049",
-      "rrf_score": 0.014999,
-      "weighted_cosine": 0.9906,
-      "lens_contributions": {
-        "zero_vs_null": 1.0,
-        "how_scale": 0.998,
-        "who_roles": 0.9926,
-        "role_value_binding": 0.9901,
-        "seasonal_phase": 0.3702
-      }
-    }
-  ]
-}`
+  "agent": {
+    "order": 1,
+    "cpuMs": "8.65 ms",
+    "legacyBadge": "Hypothetical lockout",
+    "legacyClass": "badge-hold",
+    "legacySub": "A hypothetical rule could flag zero DOM events; no WAF was tested.",
+    "btrBadge": "OK \u00b7 5 returned",
+    "btrClass": "badge-pass",
+    "btrSub": "Synthetic matched cohort: authorized_customer_agent. Not an authorization verdict.",
+    "scoreSummary": "Weighted cosine: 0.9906 | global cutoff: 0.6979",
+    "rows": [
+      {
+        "dt": "0",
+        "ch": "web_chrome / token_refresh",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
       },
-      iso8583: {
-        order: 2,
-        cpuMs: "7.04 ms",
-        legacyBadge: "$0.00 SIGNAL DILUTED",
-        legacyClass: "badge-hold",
-        legacySub: "Illustrative risk of a representation that does not distinguish zeros from missing values.",
-        btrBadge: "OK · CARD-TEST SIGNATURE",
-        btrClass: "badge-pass",
-        btrSub: "Matched regime: iso8583_card_test_burst (zero_vs_null = 1.000).",
-        scoreSummary: "Weighted Cos: 0.9820 | Tau: 0.6979",
-        rows: [
-          { dt: "95", ch: "iso8583_ecom / card_auth", pos: "81_ecom", amt: "0.00", dom: "NaN" },
-          { dt: "102", ch: "iso8583_ecom / card_auth", pos: "81_ecom", amt: "0.00", dom: "NaN" },
-          { dt: "105", ch: "iso8583_ecom / card_auth", pos: "81_ecom", amt: "0.00", dom: "NaN" },
-          { dt: "105", ch: "iso8583_ecom / card_auth", pos: "81_ecom", amt: "489.00", dom: "NaN" }
-        ],
-        lenses: [
-          { name: "zero_vs_null", val: 1.0000 },
-          { name: "who_roles", val: 1.0000 },
-          { name: "role_value_binding", val: 0.9998 },
-          { name: "how_scale", val: 0.9673 },
-          { name: "seasonal_phase", val: -0.1333 }
-        ],
-        json: `{
-  "status": "OK",
-  "admitted_sense_count": 5,
-  "tau_cutoff": 0.6979,
-  "count": 5,
-  "matches": [
-    {
-      "entity_id": "iso858_016",
-      "rrf_score": 0.015395,
-      "weighted_cosine": 0.982,
-      "lens_contributions": {
-        "zero_vs_null": 1.0,
-        "how_scale": 0.9673,
-        "who_roles": 1.0,
-        "role_value_binding": 0.9998,
-        "seasonal_phase": -0.1333
-      }
-    }
-  ]
-}`
+      {
+        "dt": "240",
+        "ch": "web_chrome / acct_summary",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
       },
-      scarce: {
-        order: 3,
-        cpuMs: "6.72 ms",
-        legacyBadge: "PADDED FALSE MATCHES",
-        legacyClass: "badge-hold",
-        legacySub: "Unthresholded top-K fills remaining slots even when few same-cohort twins exist.",
-        btrBadge: "OK · UNPADDED (1 TRUE TWIN)",
-        btrClass: "badge-pass",
-        btrSub: "Returns exact scarce_open_banking_sync twin; suppresses noise.",
-        scoreSummary: "Weighted Cos: 0.7176 | Tau: 0.6979",
-        rows: [
-          { dt: "0", ch: "api_gateway / token_refresh", pos: "90_api", amt: "0.00", dom: "0" },
-          { dt: "110", ch: "api_gateway / acct_summary", pos: "90_api", amt: "NaN", dom: "0" },
-          { dt: "110", ch: "api_gateway / acct_summary", pos: "90_api", amt: "NaN", dom: "0" },
-          { dt: "115", ch: "api_gateway / acct_summary", pos: "90_api", amt: "NaN", dom: "0" }
-        ],
-        lenses: [
-          { name: "how_scale", val: 1.0000 },
-          { name: "zero_vs_null", val: 0.9975 },
-          { name: "who_roles", val: 0.8210 },
-          { name: "role_value_binding", val: -0.0614 },
-          { name: "seasonal_phase", val: -0.4292 }
-        ],
-        json: `{
-  "status": "OK",
-  "admitted_sense_count": 5,
-  "tau_cutoff": 0.6979,
-  "count": 1,
-  "matches": [
-    {
-      "entity_id": "scarce_009",
-      "rrf_score": 0.01416,
-      "weighted_cosine": 0.7176,
-      "lens_contributions": {
-        "zero_vs_null": 0.9975,
-        "how_scale": 1.0,
-        "who_roles": 0.821,
-        "role_value_binding": -0.0614,
-        "seasonal_phase": -0.4292
-      }
-    }
-  ]
-}`
+      {
+        "dt": "255",
+        "ch": "web_chrome / bill_schedule",
+        "pos": "90_api",
+        "amt": "145.20",
+        "dom": "0"
       },
-      ato: {
-        order: 4,
-        cpuMs: "6.88 ms",
-        legacyBadge: "SILENT FALSE MATCH (0/10 REFUSED)",
-        legacyClass: "badge-fail",
-        legacySub: "The unthresholded pooled control has no novel-window rejection mechanism.",
-        btrBadge: "EMPTY_BELOW_CUTOFF (REFUSED)",
-        btrClass: "badge-hold",
-        btrSub: "Routed cleanly to Stage 2 Off-Ramp (Step-Up MFA / SOC Queue).",
-        scoreSummary: "Below Tau (0.6979) / Lens Veto Floor",
-        rows: [
-          { dt: "18", ch: "web_chrome / acct_summary", pos: "00_web", amt: "0.00", dom: "NaN" },
-          { dt: "64182", ch: "web_chrome / wire_payee", pos: "00_web", amt: "NaN", dom: "0" },
-          { dt: "15", ch: "web_chrome / login_mfa", pos: "00_web", amt: "9850.00", dom: "NaN" },
-          { dt: "68569", ch: "web_chrome / wire_payee", pos: "00_web", amt: "12400.00", dom: "NaN" }
-        ],
-        lenses: [
-          { name: "zero_vs_null (floor 0.994)", val: 0.41, veto: true },
-          { name: "how_scale (floor 0.839)", val: 0.52, veto: true },
-          { name: "who_roles", val: 0.61 },
-          { name: "role_value_binding", val: 0.44 },
-          { name: "seasonal_phase", val: 0.18 }
-        ],
-        json: `{
-  "status": "EMPTY_BELOW_CUTOFF",
-  "admitted_sense_count": 5,
-  "tau_cutoff": 0.6979,
-  "count": 0,
-  "matches": [],
-  "stage2_offramp": "STEP_UP_MFA_OR_3DS2_CHALLENGE"
-}`
+      {
+        "dt": "248",
+        "ch": "web_chrome / logout",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "247",
+        "ch": "web_chrome / token_refresh",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "250",
+        "ch": "web_chrome / acct_summary",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "252",
+        "ch": "web_chrome / bill_schedule",
+        "pos": "90_api",
+        "amt": "210.50",
+        "dom": "0"
+      },
+      {
+        "dt": "246",
+        "ch": "web_chrome / logout",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
       }
-    };
+    ],
+    "lenses": [
+      {
+        "name": "zero_vs_null",
+        "val": 1.0
+      },
+      {
+        "name": "how_scale",
+        "val": 0.998
+      },
+      {
+        "name": "who_roles",
+        "val": 0.9926
+      },
+      {
+        "name": "role_value_binding",
+        "val": 0.9901
+      },
+      {
+        "name": "seasonal_phase",
+        "val": 0.3702
+      }
+    ],
+    "json": "{\n  \"status\": \"OK\",\n  \"admitted_sense_count\": 5,\n  \"tau_cutoff\": 0.6979,\n  \"count\": 5,\n  \"matches\": [\n    {\n      \"entity_id\": \"author_049\",\n      \"rrf_score\": 0.014999,\n      \"weighted_cosine\": 0.9906,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.998,\n        \"who_roles\": 0.9926,\n        \"role_value_binding\": 0.9901,\n        \"seasonal_phase\": 0.3702\n      }\n    },\n    {\n      \"entity_id\": \"author_058\",\n      \"rrf_score\": 0.014709,\n      \"weighted_cosine\": 0.9944,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.9992,\n        \"how_scale\": 0.9972,\n        \"who_roles\": 0.9928,\n        \"role_value_binding\": 0.9919,\n        \"seasonal_phase\": 0.8463\n      }\n    },\n    {\n      \"entity_id\": \"author_057\",\n      \"rrf_score\": 0.014505,\n      \"weighted_cosine\": 0.9852,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.9992,\n        \"how_scale\": 0.9967,\n        \"who_roles\": 0.9926,\n        \"role_value_binding\": 0.9924,\n        \"seasonal_phase\": -0.2896\n      }\n    },\n    {\n      \"entity_id\": \"author_022\",\n      \"rrf_score\": 0.013876,\n      \"weighted_cosine\": 0.9902,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.9982,\n        \"how_scale\": 0.9986,\n        \"who_roles\": 0.9905,\n        \"role_value_binding\": 0.9763,\n        \"seasonal_phase\": 0.8019\n      }\n    },\n    {\n      \"entity_id\": \"author_031\",\n      \"rrf_score\": 0.013738,\n      \"weighted_cosine\": 0.9845,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.997,\n        \"how_scale\": 0.9974,\n        \"who_roles\": 0.9953,\n        \"role_value_binding\": 0.9462,\n        \"seasonal_phase\": 0.8402\n      }\n    }\n  ],\n  \"lens_hashes\": {\n    \"how_scale\": \"7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a\",\n    \"role_value_binding\": \"1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60\",\n    \"seasonal_phase\": \"80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7\",\n    \"who_roles\": \"4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154\",\n    \"zero_vs_null\": \"d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd\"\n  }\n}"
+  },
+  "iso8583": {
+    "order": 2,
+    "cpuMs": "7.94 ms",
+    "legacyBadge": "Hypothetical signal loss",
+    "legacyClass": "badge-hold",
+    "legacySub": "A representation that omits the zero/null distinction could lose this signal.",
+    "btrBadge": "OK \u00b7 5 returned",
+    "btrClass": "badge-pass",
+    "btrSub": "Synthetic matched cohort: iso8583_card_test_burst. Not an authorization verdict.",
+    "scoreSummary": "Weighted cosine: 0.9820 | global cutoff: 0.6979",
+    "rows": [
+      {
+        "dt": "0",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "95",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "102",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "105",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "108",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "105",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "105",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "489.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "105",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "612.00",
+        "dom": "NaN"
+      }
+    ],
+    "lenses": [
+      {
+        "name": "zero_vs_null",
+        "val": 1.0
+      },
+      {
+        "name": "how_scale",
+        "val": 0.9673
+      },
+      {
+        "name": "who_roles",
+        "val": 1.0
+      },
+      {
+        "name": "role_value_binding",
+        "val": 0.9998
+      },
+      {
+        "name": "seasonal_phase",
+        "val": -0.1333
+      }
+    ],
+    "json": "{\n  \"status\": \"OK\",\n  \"admitted_sense_count\": 5,\n  \"tau_cutoff\": 0.6979,\n  \"count\": 5,\n  \"matches\": [\n    {\n      \"entity_id\": \"iso858_016\",\n      \"rrf_score\": 0.015395,\n      \"weighted_cosine\": 0.982,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.9673,\n        \"who_roles\": 1.0,\n        \"role_value_binding\": 0.9998,\n        \"seasonal_phase\": -0.1333\n      }\n    },\n    {\n      \"entity_id\": \"iso858_036\",\n      \"rrf_score\": 0.014514,\n      \"weighted_cosine\": 0.9801,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.9292,\n        \"who_roles\": 1.0,\n        \"role_value_binding\": 0.9997,\n        \"seasonal_phase\": 0.9136\n      }\n    },\n    {\n      \"entity_id\": \"iso858_034\",\n      \"rrf_score\": 0.0145,\n      \"weighted_cosine\": 0.9742,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.9198,\n        \"who_roles\": 1.0,\n        \"role_value_binding\": 0.9997,\n        \"seasonal_phase\": 0.4951\n      }\n    },\n    {\n      \"entity_id\": \"iso858_060\",\n      \"rrf_score\": 0.014316,\n      \"weighted_cosine\": 0.9641,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.9979,\n        \"who_roles\": 0.8873,\n        \"role_value_binding\": 0.9677,\n        \"seasonal_phase\": 0.6971\n      }\n    },\n    {\n      \"entity_id\": \"iso858_030\",\n      \"rrf_score\": 0.014023,\n      \"weighted_cosine\": 0.965,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.8767,\n        \"who_roles\": 1.0,\n        \"role_value_binding\": 0.9993,\n        \"seasonal_phase\": 0.8039\n      }\n    }\n  ],\n  \"lens_hashes\": {\n    \"how_scale\": \"7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a\",\n    \"role_value_binding\": \"1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60\",\n    \"seasonal_phase\": \"80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7\",\n    \"who_roles\": \"4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154\",\n    \"zero_vs_null\": \"d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd\"\n  }\n}"
+  },
+  "scarce": {
+    "order": 3,
+    "cpuMs": "7.49 ms",
+    "legacyBadge": "Unthresholded top-K",
+    "legacyClass": "badge-hold",
+    "legacySub": "An unthresholded ranker fills available slots, even with few same-cohort twins.",
+    "btrBadge": "OK \u00b7 1 returned",
+    "btrClass": "badge-pass",
+    "btrSub": "Synthetic matched cohort: scarce_open_banking_sync. Not an authorization verdict.",
+    "scoreSummary": "Weighted cosine: 0.7176 | global cutoff: 0.6979",
+    "rows": [
+      {
+        "dt": "0",
+        "ch": "api_gateway / token_refresh",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "110",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "110",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "115",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "110",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "115",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      }
+    ],
+    "lenses": [
+      {
+        "name": "zero_vs_null",
+        "val": 0.9975
+      },
+      {
+        "name": "how_scale",
+        "val": 1.0
+      },
+      {
+        "name": "who_roles",
+        "val": 0.821
+      },
+      {
+        "name": "role_value_binding",
+        "val": -0.0614
+      },
+      {
+        "name": "seasonal_phase",
+        "val": -0.4292
+      }
+    ],
+    "json": "{\n  \"status\": \"OK\",\n  \"admitted_sense_count\": 5,\n  \"tau_cutoff\": 0.6979,\n  \"count\": 1,\n  \"matches\": [\n    {\n      \"entity_id\": \"scarce_009\",\n      \"rrf_score\": 0.01416,\n      \"weighted_cosine\": 0.7176,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.9975,\n        \"how_scale\": 1.0,\n        \"who_roles\": 0.821,\n        \"role_value_binding\": -0.0614,\n        \"seasonal_phase\": -0.4292\n      }\n    }\n  ],\n  \"lens_hashes\": {\n    \"how_scale\": \"7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a\",\n    \"role_value_binding\": \"1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60\",\n    \"seasonal_phase\": \"80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7\",\n    \"who_roles\": \"4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154\",\n    \"zero_vs_null\": \"d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd\"\n  }\n}"
+  },
+  "ato": {
+    "order": 4,
+    "cpuMs": "7.08 ms",
+    "legacyBadge": "No refusal threshold",
+    "legacyClass": "badge-hold",
+    "legacySub": "The pooled comparator does not implement novel-window rejection.",
+    "btrBadge": "EMPTY_BELOW_CUTOFF \u00b7 0 returned",
+    "btrClass": "badge-hold",
+    "btrSub": "No candidate cleared the calibrated stopping and veto rules. No downstream action was executed.",
+    "scoreSummary": "No returned candidate; no per-lens result displayed.",
+    "rows": [
+      {
+        "dt": "0",
+        "ch": "web_chrome / login_mfa",
+        "pos": "00_web",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "18",
+        "ch": "web_chrome / acct_summary",
+        "pos": "00_web",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "64182",
+        "ch": "web_chrome / wire_payee",
+        "pos": "00_web",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "15",
+        "ch": "web_chrome / login_mfa",
+        "pos": "00_web",
+        "amt": "9850.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "16",
+        "ch": "web_chrome / acct_summary",
+        "pos": "00_web",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "68569",
+        "ch": "web_chrome / wire_payee",
+        "pos": "00_web",
+        "amt": "12400.00",
+        "dom": "NaN"
+      }
+    ],
+    "lenses": [],
+    "json": "{\n  \"status\": \"EMPTY_BELOW_CUTOFF\",\n  \"admitted_sense_count\": 5,\n  \"tau_cutoff\": 0.6979,\n  \"count\": 0,\n  \"matches\": [],\n  \"lens_hashes\": {\n    \"how_scale\": \"7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a\",\n    \"role_value_binding\": \"1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60\",\n    \"seasonal_phase\": \"80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7\",\n    \"who_roles\": \"4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154\",\n    \"zero_vs_null\": \"d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd\"\n  }\n}"
+  }
+};
 
     const AUDIT_JSON = `{
   "artifact_schema": "tabsense/sr11-7-audit/v1",
@@ -1413,7 +1568,7 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
   "indexed_entities": 123,
   "verification_summary": {
     "suite": "banking_auth_and_iso8583_v1",
-    "elapsed_seconds": 1.21,
+    "elapsed_seconds": 2.11,
     "ordinary_requested": 400,
     "ordinary_correct": 374,
     "ordinary_missing_slots": 26,
@@ -1423,75 +1578,75 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
     "ordinary_false_hits": 0,
     "scarce_gate": "5/5",
     "novel_ato_refusal": "10/10",
-    "mean_live_cpu_ms": 8.045,
-    "p95_live_cpu_ms": 8.447,
+    "mean_live_cpu_ms": 8.347,
+    "p95_live_cpu_ms": 9.036,
     "live_latency": {
       "samples": 60,
-      "mean_ms": 8.045,
-      "median_ms": 8.052,
-      "p95_ms": 8.447,
-      "p99_ms": 8.498,
+      "mean_ms": 8.347,
+      "median_ms": 8.416,
+      "p95_ms": 9.036,
+      "p99_ms": 9.164,
       "raw_ms": [
-        8.139958,
-        8.019166,
-        7.948709,
-        8.309583,
-        7.659209,
-        7.766958,
-        8.056417,
-        7.951667,
-        8.201833,
-        8.064083,
-        8.335459,
-        8.002917,
-        7.897125,
-        7.640125,
-        7.748041,
-        8.150834,
-        7.971833,
-        7.882709,
-        8.0715,
-        8.081875,
-        7.795834,
-        8.120125,
-        8.483083,
-        8.471542,
-        8.134791,
-        7.945542,
-        7.829,
-        8.036584,
-        7.784959,
-        7.963959,
-        7.914917,
-        8.047542,
-        7.887833,
-        8.214208,
-        8.17825,
-        8.164125,
-        8.147125,
-        7.969833,
-        8.018458,
-        8.025166,
-        8.058125,
-        7.657291,
-        8.090292,
-        8.000458,
-        8.519667,
-        8.132292,
-        8.015125,
-        7.811708,
-        8.44575,
-        7.879334,
-        8.073584,
-        8.1595,
-        8.15,
-        8.080209,
-        8.209125,
-        7.872542,
-        8.070875,
-        7.931792,
-        8.346208,
-        8.16325
+        7.941875,
+        8.819708,
+        8.609208,
+        7.800584,
+        8.694042,
+        8.025667,
+        9.095084,
+        8.417834,
+        8.551666,
+        8.243542,
+        8.540167,
+        7.931959,
+        8.828,
+        8.145541,
+        8.653042,
+        8.783917,
+        8.90475,
+        8.650541,
+        8.254333,
+        8.82425,
+        8.64,
+        8.595042,
+        8.413417,
+        8.156125,
+        7.906541,
+        7.547083,
+        7.9055,
+        9.233333,
+        8.618,
+        8.017791,
+        8.999083,
+        9.033208,
+        9.115167,
+        8.42275,
+        8.848291,
+        8.518,
+        8.920167,
+        8.278417,
+        8.550375,
+        8.436667,
+        8.546541,
+        8.51825,
+        8.264708,
+        8.125875,
+        7.962333,
+        8.511583,
+        7.841792,
+        8.384084,
+        8.265959,
+        7.708875,
+        8.357042,
+        8.240625,
+        8.246375,
+        7.643,
+        7.756833,
+        7.84375,
+        7.430916,
+        7.403583,
+        8.506,
+        7.375416
       ],
       "repeats_per_window": 10,
       "warmups_per_window": 3,
@@ -1580,14 +1735,14 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
         )
         .join("");
 
-      document.getElementById("lensBars").innerHTML = c.lenses
+      document.getElementById("lensBars").innerHTML = !c.lenses.length ? "<p>No returned candidate.</p>" : c.lenses
         .map((l) => {
           const pct = Math.max(4, Math.min(100, Math.round(Math.abs(l.val) * 100)));
           const barCls = l.veto ? "lens-bar veto" : l.val < 0 ? "lens-bar neg" : "lens-bar";
           return (
             '<div class="lens-row">' +
             '<span class="lens-name">' + l.name + "</span>" +
-            '<div class="lens-track"><div class="' + barCls + '" style="width:' + pct + '%"></div><div class="tau-marker" title="tau = 0.6979"></div></div>' +
+            '<div class="lens-track"><div class="' + barCls + '" style="width:' + pct + '%"></div></div>' +
             '<span class="lens-score">' + l.val.toFixed(3) + "</span>" +
             "</div>"
           );
