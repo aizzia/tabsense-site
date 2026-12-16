@@ -97,9 +97,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 56px;
-      gap: 1rem;
-      overflow-x: auto;
+      flex-wrap: wrap;
+      min-height: 56px;
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      gap: 0.45rem 1rem;
     }
 
     .brand {
@@ -125,12 +127,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.05rem;
+      gap: 0.65rem 1.05rem;
+      flex-wrap: wrap;
+      min-width: 0;
       font-size: 0.82rem;
-      white-space: nowrap;
     }
 
-    .nav-links a { color: var(--muted); }
+    .nav-links a { color: var(--muted); white-space: nowrap; }
+    .hero, .doc-section { scroll-margin-top: 100px; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
 
     .nav-cta {
@@ -167,7 +171,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.12fr;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.12fr);
       gap: 2rem;
       align-items: start;
     }
@@ -237,7 +241,7 @@
 
     .spec-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       border: 1px solid var(--border);
       background: var(--surface);
       margin-bottom: 1.25rem;
@@ -402,7 +406,7 @@
 
     .scenario-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       border-bottom: 1px solid var(--border);
       background: var(--surface-2);
     }
@@ -459,7 +463,7 @@
 
     .verdict-compare {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.7rem;
       margin-bottom: 0.85rem;
     }
@@ -496,13 +500,15 @@
       margin-top: 0.18rem;
     }
 
+    .window-table-wrap { max-width: 100%; overflow-x: auto; margin-bottom: 0.85rem; }
+
     .window-table {
       width: 100%;
       border-collapse: collapse;
       font-family: var(--mono);
       font-size: 0.72rem;
-      margin-bottom: 0.85rem;
-      min-width: 0;
+      margin-bottom: 0;
+      min-width: 400px;
       border: 1px solid var(--border);
     }
 
@@ -626,7 +632,7 @@
 
     .tech-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.1rem;
     }
 
@@ -712,7 +718,7 @@
 
     .sr-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.15rem;
     }
 
@@ -734,7 +740,7 @@
 
     .license-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
       gap: 1.3rem;
     }
 
@@ -782,11 +788,27 @@
 
     @media (max-width: 960px) {
       .hero-grid, .tech-grid, .sr-grid, .license-grid, .verdict-compare {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .scenario-tabs {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+    }
+    @media (max-width: 680px) {
+      .container { padding-left: 1rem; padding-right: 1rem; }
+      .site-header { position: static; }
+      .hero, .doc-section { scroll-margin-top: 0; }
+      .brand { flex-wrap: wrap; white-space: normal; }
+      .nav-links { gap: 0.5rem 0.85rem; }
+      .hero { padding-top: 1.6rem; }
+      .spec-strip { grid-template-columns: minmax(0, 1fr); }
+      .spec-cell { border-right: 0; border-bottom: 1px solid var(--border); }
+      .spec-cell:last-child { border-bottom: 0; }
+      .replay-top, .subview-tabs, .lens-header { flex-wrap: wrap; }
+      .subview-btn { overflow-wrap: anywhere; text-align: left; }
+      .lens-row { grid-template-columns: minmax(0, 112px) minmax(0, 1fr) 44px; }
+      .verdict-card, .tech-box, .cli-note, .cli-header, .sr-item, .plain-list, .site-footer { overflow-wrap: anywhere; }
+      .cli-header .copy-btn { flex-shrink: 0; }
     }
   </style>
 </head>
@@ -902,6 +924,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
               </div>
             </div>
 
+            <div class="window-table-wrap" role="region" aria-label="Scrollable incoming event window" tabindex="0">
             <table class="window-table" aria-label="Incoming Event Window">
               <thead>
                 <tr>
@@ -914,6 +937,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
               </thead>
               <tbody id="windowRows"></tbody>
             </table>
+            </div>
 
             <div class="lens-header">
               <span>64-D LENS CONTRIBUTIONS (TOP RETURNED CANDIDATE)</span>
@@ -929,7 +953,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
 
     <section class="doc-section" id="specification">
       <span class="sec-num">Section 01 · Mathematical Specification &amp; Rail Topology</span>
-      <h2>Deterministic Set Retrieval vs. Tokenized Vector Baselines</h2>
+      <h2>Deterministic Set Retrieval &amp; Pooled-View Baseline</h2>
       <p class="sec-intro">
         Evaluated against pooled-view nearest neighbors for zero-value retention, scarcity precision, and fail-closed refusal.
         Measure end-to-end latency on the target hardware before placing retrieval in an authorization flow.
@@ -944,7 +968,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
           </p>
         </div>
         <div class="tech-box">
-          <h3>64-D Orthogonality Bound (|&rho;| &le; 0.60)</h3>
+          <h3>64-D Lens Differentiation Gate (|&rho;| &le; 0.60)</h3>
           <p>
             Admitted Set Transformer lenses (from 8 physical viewpoints: <code>zero_vs_null</code>, <code>how_scale</code>, <code>who_roles</code>, <code>role_value_binding</code>, <code>seasonal_phase</code>, <code>cadence_rhythm</code>, <code>ordered_transitions</code>, <code>extrema_lifecycle</code>)
             must satisfy pairwise Spearman <code>|&rho;| &le; 0.60</code> and an <code>N &ge; 5</code> floor or halt with <code>SensoryGapRefusal</code>.
@@ -953,7 +977,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
         <div class="tech-box">
           <h3>Distinguish Delegated Agent Telemetry</h3>
           <p>
-            Legitimate customer-delegated agents run headless (<code>dom_events = 0.0</code>) with steady machine cadence, whereas disguised ATO scripts exhibit erratic burst/stall jitter and missing telemetry dropouts. The synthetic examples illustrate this distinction; actual lockout reduction has not been established.
+            The synthetic delegated-agent examples use headless events (<code>dom_events = 0.0</code>) with steady cadence; the synthetic disguised-ATO examples use burst/stall jitter and missing telemetry. Real-world detection and lockout reduction have not been established.
           </p>
         </div>
         <div class="tech-box">
@@ -984,7 +1008,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
             <tr>
               <th scope="col">Reproducible Suite / Command</th>
               <th scope="col">Correct matches</th>
-              <th scope="col">Comparator (Pooled K-NN / MiniLM)</th>
+              <th scope="col">Comparator (Pooled K-NN)</th>
               <th scope="col">Scarcity (&le;3 Twins)</th>
               <th scope="col">Unseen Fault / ATO Refusal</th>
               <th scope="col">CPU Latency</th>
@@ -1014,7 +1038,7 @@ tabsense demo --json --audit-out banking-audit.json</pre>
 
     <section class="doc-section" id="sr11-7">
       <span class="sec-num">Section 03 · Model Risk Management (SR 11-7)</span>
-      <h2>Deterministic Explainability, Outcome-Blind Training &amp; Validation Bounds</h2>
+      <h2>Audit Evidence, Training &amp; Validation Bounds</h2>
       <p class="sec-intro">
         Audit artifacts are designed to support technical review. No SR 11-7 compliance or production approval is asserted.
       </p>
@@ -1100,7 +1124,7 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
     </section>
 
     <section class="doc-section" id="licensing">
-      <span class="sec-num">Section 05 · Air-Gapped Licensing &amp; Open Science</span>
+      <span class="sec-num">Section 05 · Commercial Licensing &amp; Research</span>
       <h2>Commercial Pod Licensing, Small Business &amp; Open Science</h2>
 
       <div class="license-grid">
@@ -1159,7 +1183,7 @@ tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
             </tr>
             <tr>
               <td><strong>Supply Chain &amp; Runtime Security</strong></td>
-              <td><strong>Pickle-Free Frozen Set Transformer Pod (<code>safe-bundle-v2</code>)</strong><br><span style="color:var(--muted);font-size:0.78rem;">CPU-only PyTorch Set Transformer + NumPy/SciPy + FastAPI/FastMCP. Zero Python <code>pickle</code> deserialization (<code>allow_pickle=False</code>), cold-start SHA-256 verification, proposed non-root container. No external LLM is needed for the demonstrated retrieval.</span></td>
+              <td><strong>Pickle-Free Frozen Set Transformer Pod (<code>safe-bundle-v2</code>)</strong><br><span style="color:var(--muted);font-size:0.78rem;">CPU-only PyTorch Set Transformer + NumPy/SciPy + FastAPI/FastMCP. Zero Python <code>pickle</code> deserialization (<code>allow_pickle=False</code>), cold-start SHA-256 verification, verified non-root Linux ARM64 container. No external LLM is needed for the demonstrated retrieval.</span></td>
               <td class="mono-cell">SHA-256 lens and artifact checksums</td>
             </tr>
           </tbody>
