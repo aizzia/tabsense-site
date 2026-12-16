@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TabSense (core-btr) — Deterministic Sequential Telemetry Retrieval on Local CPU</title>
-  <meta name="description" content="Deterministic 64-D orthogonal set retrieval on local CPU. 3.62 ms inference. Zero network egress. Zero-PII architecture for banking auth and ISO 8583 payment rails." />
+  <meta name="description" content="Deterministic 64-D differentiated Set Transformer retrieval on local CPU. Explore synthetic banking examples and run the public synthetic ARTIQ benchmark on your CPU." />
   <style>
     :root {
       --bg: #0c0e12;
@@ -18,6 +18,7 @@
       --accent: #7dd3fc;
       --pass: #34d399;
       --hold: #fbbf24;
+      --fail: #f87171;
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -34,6 +35,7 @@
       --accent: #0369a1;
       --pass: #047857;
       --hold: #b45309;
+      --fail: #b91c1c;
     }
 
     @media print {
@@ -49,7 +51,7 @@
         --accent: #000000 !important;
       }
       .site-header { position: static !important; }
-      .theme-btn, .copy-btn { display: none !important; }
+      .theme-btn, .copy-btn, .play-btn, .hero-actions { display: none !important; }
     }
 
     * { box-sizing: border-box; }
@@ -78,7 +80,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
@@ -95,9 +97,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 54px;
-      gap: 1rem;
-      overflow-x: auto;
+      flex-wrap: wrap;
+      min-height: 56px;
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      gap: 0.45rem 1rem;
     }
 
     .brand {
@@ -116,20 +120,36 @@
       font-weight: 600;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.08rem 0.4rem;
+      padding: 0.08rem 0.42rem;
       border-radius: 3px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
-      font-size: 0.83rem;
-      white-space: nowrap;
+      gap: 0.65rem 1.05rem;
+      flex-wrap: wrap;
+      min-width: 0;
+      font-size: 0.82rem;
     }
 
-    .nav-links a { color: var(--muted); }
+    .nav-links a { color: var(--muted); white-space: nowrap; }
+    .hero, .doc-section { scroll-margin-top: 100px; }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .nav-cta {
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 0.22rem 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--accent) !important;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
 
     .theme-btn {
       background: var(--surface);
@@ -145,50 +165,92 @@
     .theme-btn:hover { color: var(--text); border-color: var(--border-strong); }
 
     .hero {
-      padding: 3.25rem 0 2.75rem;
+      padding: 2.85rem 0 2.75rem;
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 2.25rem;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.12fr);
+      gap: 2rem;
       align-items: start;
     }
 
     .rfc-meta {
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
     .hero h1 {
-      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-      line-height: 1.24;
+      font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+      line-height: 1.22;
       letter-spacing: -0.02em;
-      margin: 0 0 0.95rem;
+      margin: 0 0 0.85rem;
       font-weight: 700;
     }
 
     .hero-lead {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin: 0 0 1.35rem;
+      font-size: 0.94rem;
+      margin: 0 0 1.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #091017;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.52rem 0.9rem;
+      cursor: pointer;
+    }
+
+    body[data-theme="paper"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.5rem 0.8rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
     }
 
     .spec-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       border: 1px solid var(--border);
       background: var(--surface);
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
+      border-radius: 4px;
+      overflow: hidden;
     }
 
     .spec-cell {
-      padding: 0.7rem 0.85rem;
+      padding: 0.68rem 0.8rem;
       border-right: 1px solid var(--border);
     }
 
@@ -197,13 +259,13 @@
     .spec-val {
       display: block;
       font-family: var(--mono);
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .spec-lbl {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
@@ -211,98 +273,344 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 4px;
-      padding: 0.95rem 1rem;
+      overflow: hidden;
     }
 
     .cli-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
       font-family: var(--mono);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+    }
+
+    .cli-tabs {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .cli-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .cli-tab.active {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+      font-weight: 600;
     }
 
     .copy-btn {
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border-strong);
       border-radius: 3px;
       font-family: var(--mono);
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
+      font-size: 0.71rem;
+      padding: 0.18rem 0.55rem;
       cursor: pointer;
     }
 
     .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+    .cli-body { padding: 0.85rem 0.95rem; }
+
     .cli-pre {
       margin: 0;
-      font-size: 0.84rem;
-      line-height: 1.55;
+      font-size: 0.8rem;
+      line-height: 1.5;
       color: var(--accent);
       overflow-x: auto;
     }
 
     .cli-note {
-      margin: 0.6rem 0 0;
-      font-size: 0.8rem;
+      margin: 0.55rem 0 0;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .inspector {
+    /* 20-Second Interactive Rail Replay */
+    .replay-box {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 4px;
       overflow: hidden;
     }
 
-    .inspector-tabs {
+    .replay-top {
       display: flex;
-      border-bottom: 1px solid var(--border);
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.9rem;
       background: var(--surface-2);
-      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.72rem;
     }
 
-    .tab-btn {
+    .replay-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .play-btn {
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.58rem;
+      cursor: pointer;
+    }
+
+    .play-btn:hover { border-color: var(--accent); }
+
+    .replay-counters {
+      display: flex;
+      gap: 0.85rem;
+      color: var(--muted);
+      font-size: 0.71rem;
+      flex-wrap: wrap;
+    }
+
+    .replay-counters strong { color: var(--pass); }
+
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--accent);
+      transition: width 0.25s linear;
+    }
+
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .scenario-btn {
       background: none;
       border: none;
       border-right: 1px solid var(--border);
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 0.73rem;
-      padding: 0.6rem 0.8rem;
+      font-size: 0.69rem;
+      padding: 0.52rem 0.45rem;
       cursor: pointer;
-      white-space: nowrap;
+      text-align: left;
+      line-height: 1.3;
     }
 
-    .tab-btn.active {
+    .scenario-btn:last-child { border-right: none; }
+    .scenario-btn.active {
       background: var(--surface);
       color: var(--text);
+      font-weight: 700;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .subview-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0 0.65rem;
+      gap: 0.4rem;
+    }
+
+    .subview-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      padding: 0.45rem 0.5rem;
+      cursor: pointer;
+    }
+
+    .subview-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
       font-weight: 600;
     }
 
-    .inspector-body {
-      padding: 0.95rem 1rem;
+    .replay-stage {
+      padding: 0.9rem 1rem;
+    }
+
+    .verdict-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .verdict-card {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 3px;
+      padding: 0.58rem 0.7rem;
+      font-size: 0.78rem;
+    }
+
+    .verdict-lbl {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .verdict-badge {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .badge-pass { color: var(--pass); }
+    .badge-hold { color: var(--hold); }
+    .badge-fail { color: var(--fail); }
+
+    .verdict-sub {
+      color: var(--muted);
+      font-size: 0.74rem;
+      margin-top: 0.18rem;
+    }
+
+    .window-table-wrap { max-width: 100%; overflow-x: auto; margin-bottom: 0.85rem; }
+
+    .window-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      margin-bottom: 0;
+      min-width: 400px;
+      border: 1px solid var(--border);
+    }
+
+    .window-table th {
+      padding: 0.35rem 0.5rem;
+      font-size: 0.67rem;
+      background: var(--surface-2);
+    }
+
+    .window-table td {
+      padding: 0.35rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tok-zero {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tok-nan {
+      color: var(--hold);
+      font-weight: 700;
+    }
+
+    .lens-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .lens-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+    }
+
+    .lens-row {
+      display: grid;
+      grid-template-columns: 132px 1fr 56px;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+    }
+
+    .lens-name { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .lens-track {
+      position: relative;
+      height: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .lens-bar {
+      height: 100%;
+      background: var(--pass);
+      transition: width 0.25s ease;
+    }
+
+    .lens-bar.neg { background: var(--hold); }
+    .lens-bar.veto { background: var(--fail); }
+
+    .tau-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 69.79%;
+      width: 1.5px;
+      background: var(--text);
+      opacity: 0.65;
+    }
+
+    .lens-score { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .inspector-json {
+      padding: 0.85rem 1rem;
       margin: 0;
-      font-size: 0.75rem;
-      line-height: 1.48;
+      font-size: 0.73rem;
+      line-height: 1.46;
       overflow-x: auto;
+      max-height: 410px;
       color: var(--text);
+      background: var(--surface);
     }
 
     .status-pass { color: var(--pass); font-weight: 700; }
     .status-hold { color: var(--hold); font-weight: 700; }
 
     .doc-section {
-      padding: 2.75rem 0;
+      padding: 2.65rem 0;
       border-bottom: 1px solid var(--border);
     }
 
     .sec-num {
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -312,38 +620,38 @@
 
     .doc-section h2 {
       font-size: 1.35rem;
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.6rem;
       letter-spacing: -0.015em;
     }
 
     .sec-intro {
-      max-width: 800px;
+      max-width: 820px;
       color: var(--muted);
-      margin: 0 0 1.5rem;
+      margin: 0 0 1.35rem;
     }
 
     .tech-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
     }
 
     .tech-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 1.15rem 1.25rem;
+      padding: 1.1rem 1.2rem;
       border-radius: 4px;
     }
 
     .tech-box h3 {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       margin: 0 0 0.45rem;
       font-family: var(--mono);
     }
 
     .tech-box p {
       margin: 0;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -351,12 +659,21 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 1.15rem;
-      font-size: 0.78rem;
+      padding: 1.1rem;
+      font-size: 0.77rem;
       line-height: 1.45;
       overflow-x: auto;
       margin: 0;
       color: var(--text);
+    }
+
+    .subhead-mono {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 1.5rem 0 0.65rem;
     }
 
     .table-wrap {
@@ -369,7 +686,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       text-align: left;
       min-width: 740px;
     }
@@ -378,15 +695,15 @@
       background: var(--surface-2);
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
-      padding: 0.7rem 0.9rem;
+      padding: 0.68rem 0.85rem;
       border-bottom: 1px solid var(--border);
     }
 
     td {
-      padding: 0.75rem 0.9rem;
+      padding: 0.72rem 0.85rem;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
@@ -401,8 +718,8 @@
 
     .sr-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
     }
 
     .sr-item {
@@ -423,34 +740,34 @@
 
     .license-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 1.35rem;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1.3rem;
     }
 
     .license-box {
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      padding: 1.4rem;
+      padding: 1.35rem;
       border-radius: 4px;
     }
 
     .community-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 1.4rem;
+      padding: 1.35rem;
       border-radius: 4px;
     }
 
     .price-line {
       font-family: var(--mono);
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--text);
-      margin: 0.35rem 0 0.7rem;
+      margin: 0.35rem 0 0.65rem;
     }
 
     .plain-list {
-      margin: 0.7rem 0 0;
+      margin: 0.65rem 0 0;
       padding-left: 1.15rem;
       color: var(--muted);
       font-size: 0.87rem;
@@ -469,10 +786,29 @@
       gap: 1rem;
     }
 
-    @media (max-width: 900px) {
-      .hero-grid, .tech-grid, .sr-grid, .license-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 960px) {
+      .hero-grid, .tech-grid, .sr-grid, .license-grid, .verdict-compare {
+        grid-template-columns: minmax(0, 1fr);
       }
+      .scenario-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      .container { padding-left: 1rem; padding-right: 1rem; }
+      .site-header { position: static; }
+      .hero, .doc-section { scroll-margin-top: 0; }
+      .brand { flex-wrap: wrap; white-space: normal; }
+      .nav-links { gap: 0.5rem 0.85rem; }
+      .hero { padding-top: 1.6rem; }
+      .spec-strip { grid-template-columns: minmax(0, 1fr); }
+      .spec-cell { border-right: 0; border-bottom: 1px solid var(--border); }
+      .spec-cell:last-child { border-bottom: 0; }
+      .replay-top, .subview-tabs, .lens-header { flex-wrap: wrap; }
+      .subview-btn { overflow-wrap: anywhere; text-align: left; }
+      .lens-row { grid-template-columns: minmax(0, 112px) minmax(0, 1fr) 44px; }
+      .verdict-card, .tech-box, .cli-note, .cli-header, .sr-item, .plain-list, .site-footer { overflow-wrap: anywhere; }
+      .cli-header .copy-btn { flex-shrink: 0; }
     }
   </style>
 </head>
@@ -482,178 +818,219 @@
     <div class="container nav-bar">
       <div class="brand">
         <span>tabsense // core-btr</span>
-        <span class="brand-tag">v2.4 · CPU</span>
+        <span class="brand-tag">core-btr v0.2.0</span>
       </div>
       <nav class="nav-links" aria-label="Primary Specification Navigation">
-        <a href="#specification">Specification</a>
+        <a href="#demo">20s Replay</a>
+        <a href="#specification">Architecture</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="#sr11-7">SR 11-7 Compliance</a>
-        <a href="#cli">GitHub / CLI</a>
-        <a href="#licensing">Air-Gapped Licensing</a>
+        <a href="#sr11-7">SR 11-7</a>
+        <a href="#sidecar">Sidecar API</a>
+        <a href="#licensing">Licensing</a>
         <a href="#procurement">TPRM</a>
+        <a class="nav-cta" href="mailto:engineering@tabsense.io?subject=TabSense%20Evaluation">Request Eval</a>
         <button class="theme-btn" id="themeToggle" type="button" title="Switch between Slate and Paper research view">Paper View</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" id="demo">
       <div class="hero-grid">
         <div>
           <div class="rfc-meta">Systems Architecture Specification · Auth &amp; ISO 8583 Rails</div>
           <h1>Deterministic sequential telemetry retrieval on local CPU.</h1>
           <p class="hero-lead">
-            Consumer AI agents now authenticate and transact on behalf of legitimate account holders. Legacy WAF rules lock out real customers,
-            while tokenized vector embeddings flatten numbers into text and force nearest-neighbor matches on out-of-distribution noise.
-            <code>core-btr</code> evaluates 64-D orthogonal lenses in <strong>3.62 ms</strong>—preserving explicit <code>0.0</code> signals and failing closed
-            (<code>EMPTY_BELOW_CUTOFF</code>) when uncertainty exceeds calibrated bounds.
+            Consumer AI agents now authenticate and transact on behalf of legitimate account holders. Sequential retrieval can distinguish different telemetry patterns while retaining explicit zero and missing values.
+            <code>core-btr</code> evaluates 64-D differentiated Set Transformer lenses on a local CPU—preserving explicit <code>0.0</code> signals and failing closed
+            (<code>EMPTY_BELOW_CUTOFF</code>) when no candidate clears the calibrated cutoff. A match is not an authorization or fraud verdict.
           </p>
+
+          <div class="hero-actions">
+            <button class="btn-primary" id="runDemoHeroBtn" type="button">&#9654; Play 20-Second Example</button>
+            <a class="btn-secondary" href="mailto:engineering@tabsense.io?subject=TabSense%20Evaluation">Request an evaluation &rarr;</a>
+            <a class="btn-secondary" href="https://github.com/aizzia/core-btr" rel="noopener">GitHub (aizzia/core-btr) &rarr;</a>
+          </div>
 
           <div class="spec-strip" role="list" aria-label="Operational Bounds">
             <div class="spec-cell" role="listitem">
-              <span class="spec-val">3.62 ms</span>
-              <span class="spec-lbl">Local x86 / ARM CPU Latency</span>
+              <span class="spec-val">93.5%</span>
+              <span class="spec-lbl">Synthetic banking correct / requested</span>
             </div>
             <div class="spec-cell" role="listitem">
-              <span class="spec-val">100% Air-Gapped</span>
-              <span class="spec-lbl">Zero Network Egress · Local VPC</span>
+              <span class="spec-val">Local demo</span>
+              <span class="spec-lbl">Synthetic banking data</span>
             </div>
             <div class="spec-cell" role="listitem">
-              <span class="spec-val">Zero-PII</span>
-              <span class="spec-lbl">Structural &amp; Cadence Invariants</span>
+              <span class="spec-val">Data-minimized</span>
+              <span class="spec-lbl">Caller-controlled data minimization</span>
             </div>
           </div>
 
           <div class="cli-card">
             <div class="cli-header">
-              <span>10-MINUTE LOCAL SELF-AUDIT</span>
-              <button class="copy-btn" id="copyCliBtn" type="button">Copy CLI Command</button>
+              <strong>Install &amp; run · Synthetic banking benchmark</strong>
+              <button class="copy-btn" id="copyCliBtn" type="button">Copy</button>
             </div>
-            <pre class="cli-pre" id="cliSnippet">pip install tabsense-benchmark
-tabsense-benchmark run --local</pre>
-            <p class="cli-note">
-              Audit your auth telemetry against deterministic lenses in 10 minutes on your own machine. Zero network egress. No data leaves your RAM.
-            </p>
+            <div class="cli-body">
+              <pre class="cli-pre" id="cliSnippet">python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install core-btr==0.2.0
+tabsense demo --json --audit-out banking-audit.json</pre>
+              <p class="cli-note" id="cliNote">Verified from a clean Python 3.12 environment using the public PyPI package. Setup downloads dependencies; the benchmark uses synthetic data. <a href="https://pypi.org/project/core-btr/0.2.0/">PyPI v0.2.0</a> · <a href="https://github.com/aizzia/core-btr">Source repository</a> · <a href="https://github.com/aizzia/core-btr/releases/tag/v0.2.0">GitHub release &amp; checksums</a>.</p>
+            </div>
           </div>
         </div>
 
-        <div class="inspector" aria-label="Telemetry Window and Orthogonal Lens Inspector">
-          <div class="inspector-tabs" role="tablist">
-            <button class="tab-btn active" type="button" data-case="agent">01_delegated_agent.json</button>
-            <button class="tab-btn" type="button" data-case="ato">02_disguised_ato.json</button>
-            <button class="tab-btn" type="button" data-case="iso8583">03_iso8583_probe.json</button>
+        <div class="replay-box" id="replayWidget" aria-label="20-Second Interactive Rail Replay">
+          <p class="cli-note" style="padding:0 1rem">Recorded synthetic replay · These four windows and engine responses were recorded from the verified local build before publication; the released wheel is byte-identical. The legacy behaviors are illustrative, not measurements. Your browser does not run inference.</p>
+          <div class="replay-top">
+            <div class="replay-controls">
+              <button class="play-btn" id="playToggleBtn" type="button">&#9646;&#9646; Pause 20s Replay</button>
+              <span id="replayStepLbl" style="color:var(--muted);">Window 1 / 4</span>
+            </div>
+            <div class="replay-counters">
+              <span>Synthetic examples</span>
+              <span>Unseen ATO Refused: <strong>10/10</strong></span>
+              <span>Example CPU: <strong id="cpuCounter">8.65 ms</strong></span>
+            </div>
           </div>
-          <pre class="inspector-body" id="inspectorOutput">{
-  "input_window": [
-    {"dt_ms": 240, "step": "token_refresh", "amt": 0.0,   "dom_ev": 0},
-    {"dt_ms": 255, "step": "acct_summary",  "amt": 0.0,   "dom_ev": 0},
-    {"dt_ms": 248, "step": "bill_schedule", "amt": 145.2, "dom_ev": 0}
-  ],
-  "orthogonal_lens_projection_64d": {
-    "cadence_rhythm": 0.982,
-    "ordered_transitions": 0.964,
-    "zero_vs_null": "EXPLICIT_0.0_SIGNAL_RETAINED",
-    "role_value_binding": 0.951,
-    "max_pairwise_spearman_rho": 0.427
-  },
-  "verdict": {
-    "constellation_score": 0.9614,
-    "tau_cutoff": 0.9120,
-    "status": "ALLOW_STAGE1_HIGHWAY",
-    "matched_regime": "authorized_customer_agent",
-    "cpu_time_ms": 3.41
-  }
-}</pre>
+          <div class="progress-track"><div class="progress-fill" id="replayProgress"></div></div>
+
+          <div class="scenario-tabs" role="tablist" aria-label="Telemetry Scenarios">
+            <button class="scenario-btn active" type="button" data-case="agent">01 · Delegated<br>AI Agent</button>
+            <button class="scenario-btn" type="button" data-case="iso8583">02 · ISO 8583<br>$0.00 Probe</button>
+            <button class="scenario-btn" type="button" data-case="scarce">03 · Scarce<br>Sync (&le;3)</button>
+            <button class="scenario-btn" type="button" data-case="ato">04 · Disguised<br>ATO (NaN)</button>
+          </div>
+
+          <div class="subview-tabs" role="tablist" aria-label="Output View">
+            <button class="subview-btn active" type="button" data-view="live">Example Telemetry &amp; Lenses</button>
+            <button class="subview-btn" type="button" data-view="json">POST /match-window JSON</button>
+            <button class="subview-btn" type="button" data-view="audit">sr11_7_audit_artifact.json</button>
+          </div>
+
+          <div class="replay-stage" id="liveView">
+            <div class="verdict-compare">
+              <div class="verdict-card">
+                <div class="verdict-lbl">Illustrative legacy behavior (not measured)</div>
+                <div class="verdict-badge badge-fail" id="legacyBadge"></div>
+                <div class="verdict-sub" id="legacySub"></div>
+              </div>
+              <div class="verdict-card">
+                <div class="verdict-lbl">Core-BTR Stage 1 Pod</div>
+                <div class="verdict-badge badge-pass" id="btrBadge"></div>
+                <div class="verdict-sub" id="btrSub"></div>
+              </div>
+            </div>
+
+            <div class="window-table-wrap" role="region" aria-label="Scrollable incoming event window" tabindex="0">
+            <table class="window-table" aria-label="Incoming Event Window">
+              <thead>
+                <tr>
+                  <th>dt_ms</th>
+                  <th>channel / step</th>
+                  <th>pos</th>
+                  <th>amount_usd</th>
+                  <th>dom_ev</th>
+                </tr>
+              </thead>
+              <tbody id="windowRows"></tbody>
+            </table>
+            </div>
+
+            <div class="lens-header">
+              <span>64-D LENS CONTRIBUTIONS (TOP RETURNED CANDIDATE)</span>
+              <span id="scoreSummary"></span>
+            </div>
+            <div class="lens-list" id="lensBars"></div>
+          </div>
+
+          <pre class="inspector-json" id="jsonView" style="display:none;"></pre>
         </div>
       </div>
     </section>
 
     <section class="doc-section" id="specification">
       <span class="sec-num">Section 01 · Mathematical Specification &amp; Rail Topology</span>
-      <h2>Deterministic Set Retrieval vs. Tokenized Vector Baselines</h2>
+      <h2>Deterministic Set Retrieval &amp; Pooled-View Baseline</h2>
       <p class="sec-intro">
-        Evaluated against tokenized vector baselines for zero-value retention and cadence anomaly detection.
-        Stage 1 operates inline inside sub-15ms login and ISO 8583 authorization budgets; only refused exceptions exit onto your Stage 2 off-ramp.
+        Evaluated against pooled-view nearest neighbors for zero-value retention, scarcity precision, and fail-closed refusal.
+        Measure end-to-end latency on the target hardware before placing retrieval in an authorization flow.
       </p>
 
       <div class="tech-grid" style="margin-bottom: 1.25rem;">
         <div class="tech-box">
           <h3>Explicit 0.0 Signal vs. Missing Nulls</h3>
           <p>
-            Text tokenizers and mean-pooled embeddings conflate explicit <code>0.0</code> probes (<code>$0.00</code> card verification, <code>0</code> DOM events in headless personal agents)
-            with missing channel dropouts (<code>NaN</code>). <code>core-btr</code> isolates both via dedicated structural masks.
+            Some representations can conflate explicit <code>0.0</code> probes (<code>$0.00</code> card verification, <code>0</code> DOM events in headless customer AI agents)
+            with missing channel dropouts (<code>NaN</code>). <code>core-btr</code> isolates both via dedicated structural masks in <code>zero_vs_null</code>.
           </p>
         </div>
         <div class="tech-box">
-          <h3>64-D Orthogonality Bound (|&rho;| &le; 0.60)</h3>
+          <h3>64-D Lens Differentiation Gate (|&rho;| &le; 0.60)</h3>
           <p>
-            Admitted lenses (<code>cadence_rhythm</code>, <code>ordered_transitions</code>, <code>role_value_binding</code>, <code>how_scale</code>, <code>zero_vs_null</code>, <code>extrema_lifecycle</code>)
-            must satisfy pairwise Spearman <code>|&rho;| &le; 0.60</code> at calibration or halt with <code>SensoryGapRefusal</code>.
+            Admitted Set Transformer lenses (from 8 physical viewpoints: <code>zero_vs_null</code>, <code>how_scale</code>, <code>who_roles</code>, <code>role_value_binding</code>, <code>seasonal_phase</code>, <code>cadence_rhythm</code>, <code>ordered_transitions</code>, <code>extrema_lifecycle</code>)
+            must satisfy pairwise Spearman <code>|&rho;| &le; 0.60</code> and an <code>N &ge; 5</code> floor or halt with <code>SensoryGapRefusal</code>.
+          </p>
+        </div>
+        <div class="tech-box">
+          <h3>Distinguish Delegated Agent Telemetry</h3>
+          <p>
+            The synthetic delegated-agent examples use headless events (<code>dom_events = 0.0</code>) with steady cadence; the synthetic disguised-ATO examples use burst/stall jitter and missing telemetry. Real-world detection and lockout reduction have not been established.
+          </p>
+        </div>
+        <div class="tech-box">
+          <h3>Local retrieval and escalation</h3>
+          <p>
+            The local retrieval stage returns similar windows or abstains. A separate, independently validated policy determines any subsequent authorization or escalation.
           </p>
         </div>
       </div>
 
-      <pre class="topology-pre">Session / ISO 8583 Ingress ──► [ STAGE 1: core-btr Frozen Pod · 3.62 ms CPU · tau Cutoff ]
+      <pre class="topology-pre">Session / ISO 8583 Ingress ──► [ STAGE 1: core-btr Frozen Pod · local CPU · tau Cutoff ]
                                       │                                        │
-                            Score &gt;= tau (Verified)                 EMPTY_BELOW_CUTOFF (Refused)
+                            Candidate clears cutoff                 EMPTY_BELOW_CUTOFF (Refused)
                                       ▼                                        ▼
-                       [ MAIN HIGHWAY: 0ms Added UX ]           [ STAGE 2 OFF-RAMP: Tunable Policy ]
-                       Human &amp; Delegated Customer Agents        Auth: Step-Up MFA / SOC Queue
-                       Pass Without False Lockouts              Card Rails: 3DS2 / Agent Mandate Check</pre>
+                       [ MAIN HIGHWAY: Matched window ]           [ STAGE 2 OFF-RAMP: Tunable Policy ]
+                       Human &amp; Delegated Customer Agents        Example: policy / human review
+                       Separate authorization policy              No automatic action implied</pre>
     </section>
 
     <section class="doc-section" id="benchmarks">
-      <span class="sec-num">Section 02 · Empirical Benchmarks</span>
-      <h2>Uncurated Public Telemetry Scorecard</h2>
-      <p class="sec-intro">
-        Measured on open-source financial and physical telemetry containing sub-second arrival bursts, severe class imbalance (<code>0.173%</code> fraud),
-        explicit <code>$0.00</code> probes, and 7–8% missing telemetry dropouts.
-      </p>
-
+      <span class="sec-num">Section 02 · Empirical &amp; Reproducible Benchmarks</span>
+      <h2>Benchmark results and test conditions</h2>
+      <p class="sec-intro">Synthetic retrieval evidence only. Correct/requested measures coverage-adjusted precision; correct/returned measures precision of the selected results. These experiments do not establish fraud detection, real laboratory performance, or regulatory compliance. The equally informed pooled control returns ten nearest neighbors by design and has no refusal threshold.</p>
+      <div class="subhead-mono">Synthetic results · clean public PyPI install, macOS ARM64 CPU, Python 3.12</div>
+      <p class="cli-note">Reproduced December 16, 2026. <a href="evidence/public-verification-v0.2.0.json">Machine-readable public-install verification</a> · <a href="https://github.com/aizzia/core-btr/releases/tag/v0.2.0">Earlier local-wheel and Docker benchmark evidence</a>. CPU query timings exclude HTTP transport and are not guarantees.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th scope="col">Workload</th>
-              <th scope="col">Public Dataset</th>
-              <th scope="col">Admitted Lenses</th>
-              <th scope="col">Stage 1 Returned Precision</th>
-              <th scope="col">Pooled Baseline</th>
-              <th scope="col">Out-of-Distribution Verdict</th>
+              <th scope="col">Reproducible Suite / Command</th>
+              <th scope="col">Correct matches</th>
+              <th scope="col">Comparator (Pooled K-NN)</th>
+              <th scope="col">Scarcity (&le;3 Twins)</th>
+              <th scope="col">Unseen Fault / ATO Refusal</th>
+              <th scope="col">CPU Latency</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Card Fraud Triage</strong><br><span style="color:var(--muted);font-size:0.78rem;">2-Stage Highway + Off-Ramp</span></td>
-              <td>ULB European Cardholders<br><span style="color:var(--muted);font-size:0.78rem;">284,807 txns · 0.173% fraud</span></td>
-              <td class="mono-cell">7 / 8 (|&rho;| = 0.427)</td>
-              <td class="mono-cell"><span class="status-pass">100.0%</span> (Stage 1) · 57.8% (2-Stage)</td>
-              <td class="mono-cell">39.0%</td>
-              <td class="mono-cell"><span class="status-pass">EMPTY_BELOW_CUTOFF</span></td>
+              <td><strong><code>tabsense demo</code> (Banking Auth &amp; ISO 8583)</strong><br><span style="color:var(--muted);font-size:0.78rem;">Seed-2026 synthetic rail suite · 123 DB entities</span></td>
+              <td class="mono-cell"><span class="status-pass">374 / 400 requested</span> (93.5%) · 374 / 374 returned · 26 missing · 0 false</td>
+              <td class="mono-cell">Pooled K-NN: 400 / 400 (0/10 refused)</td>
+              <td class="mono-cell"><span class="status-pass">5 / 5</span> unpadded</td>
+              <td class="mono-cell"><span class="status-pass">10 / 10</span> EMPTY_BELOW_CUTOFF</td>
+              <td class="mono-cell">7.591 ms mean · 7.588 median · 7.905 p95 · 8.021 p99 (60 calls; public install)</td>
             </tr>
             <tr>
-              <td><strong>Multi-Bank AML Flows</strong><br><span style="color:var(--muted);font-size:0.78rem;">Wire / ACH / Cross-Currency</span></td>
-              <td>IBM AML LI-Smaller<br><span style="color:var(--muted);font-size:0.78rem;">692,405 txns · 7% NaN</span></td>
-              <td class="mono-cell">8 / 8 (|&rho;| = 0.188)</td>
-              <td class="mono-cell"><span class="status-pass">0 False Positives</span> (&tau; = 0.9278)</td>
-              <td class="mono-cell">39.7%</td>
-              <td class="mono-cell"><span class="status-pass">EMPTY_BELOW_CUTOFF</span></td>
-            </tr>
-            <tr>
-              <td><strong>High-Noise Sensor Provenance</strong><br><span style="color:var(--muted);font-size:0.78rem;">Dark-Ion 0 vs. NaN Origin</span></td>
-              <td>ARTIQ Trapped-Ion Sweeps<br><span style="color:var(--muted);font-size:0.78rem;">480 runs · 80,850 steps</span></td>
-              <td class="mono-cell">7 / 8 (|&rho;| = 0.550)</td>
-              <td class="mono-cell"><span class="status-pass">86.2%</span> (112 / 130)</td>
-              <td class="mono-cell">46.7%</td>
-              <td class="mono-cell"><span class="status-pass">EMPTY_BELOW_CUTOFF</span></td>
-            </tr>
-            <tr>
-              <td><strong>Longitudinal Regime Drift</strong><br><span style="color:var(--muted);font-size:0.78rem;">Multi-Quarter Stability</span></td>
-              <td>Cryogenic Calibration Logs<br><span style="color:var(--muted);font-size:0.78rem;">170 runs · 24,695 steps</span></td>
-              <td class="mono-cell">7 / 8 (|&rho;| = 0.577)</td>
-              <td class="mono-cell"><span class="status-pass">85.7%</span> (6 / 7)</td>
-              <td class="mono-cell">63.1%</td>
-              <td class="mono-cell"><span class="status-pass">EMPTY_BELOW_CUTOFF</span></td>
+              <td><strong><code>tabsense audit</code> (Seed-42 ARTIQ Split)</strong><br><span style="color:var(--muted);font-size:0.78rem;">90-entity eval index · 295 total synthetic runs</span></td>
+              <td class="mono-cell"><span class="status-pass">417 / 420 requested</span> (99.3%) · 417 / 417 returned · 3 missing · 0 false</td>
+              <td class="mono-cell">Pooled: 412/420</td>
+              <td class="mono-cell"><span class="status-pass">4 / 5</span> unpadded</td>
+              <td class="mono-cell"><span class="status-pass">10 / 10</span> EMPTY_BELOW_CUTOFF</td>
+              <td class="mono-cell">7.533 ms mean · 7.524 median · 7.851 p95 · 7.955 p99 (50 calls; public install)</td>
             </tr>
           </tbody>
         </table>
@@ -662,94 +1039,119 @@ tabsense-benchmark run --local</pre>
 
     <section class="doc-section" id="sr11-7">
       <span class="sec-num">Section 03 · Model Risk Management (SR 11-7)</span>
-      <h2>Deterministic Explainability &amp; Validation Bounds</h2>
+      <h2>Audit Evidence, Training &amp; Validation Bounds</h2>
       <p class="sec-intro">
-        Designed for bank Model Risk Management teams requiring mathematical auditability, reproducible frozen weights, and strict non-custody of customer PII.
+        Audit artifacts are designed to support technical review. No SR 11-7 compliance or production approval is asserted.
       </p>
 
       <div class="sr-grid">
         <div class="sr-item">
           <strong>Machine-Verifiable Audit JSON</strong>
-          <span>Every local calibration writes <code>sr11_7_audit_artifact.json</code> containing schema SHA-256 digests, admitted lenses, Spearman rank bounds, and hardest-impostor <code>&tau;</code> cutoffs.</span>
+          <span>The released demo writes <code>sr11_7_audit_artifact.json</code> (the local server also supports <code>GET /audit</code>) containing schema SHA-256 digests, admitted/rejected lenses, Spearman rank bounds, and hardest-impostor <code>&tau;</code> cutoffs.</span>
         </div>
         <div class="sr-item">
-          <strong>Frozen Weights (Zero Online Drift)</strong>
-          <span>Production pods execute static linear/rank projections with zero stochastic sampling, zero external API dependencies, and bit-identical replay on x86_64 and ARM64.</span>
+          <strong>View-native Contrastive Training</strong>
+          <span>Set Transformer lenses learn strictly from structural regimes and split-window consistency inside their own physical view (<code>core_btr/models.py</code>), Labels are excluded from model input and used for training-set roster weighting and cutoff calibration.</span>
         </div>
         <div class="sr-item">
-          <strong>Socket-Enforced Zero Network Egress</strong>
-          <span>The benchmark runner overrides <code>AF_INET</code> / <code>AF_INET6</code> socket calls under <code>--local</code>, guaranteeing at the OS interface level that telemetry never leaves host RAM.</span>
+          <strong>Frozen Weights &amp; Pickle-Free Bundles</strong>
+          <span>Model bundles serialize schema/audit JSON plus raw NumPy arrays (<code>allow_pickle=False</code>) in <code>core-btr/safe-bundle-v2</code> and verify <code>core-btr/lens-v1</code> SHA-256 tensor hashes on cold start.</span>
         </div>
         <div class="sr-item">
-          <strong>Zero-PII Structural Schema</strong>
-          <span>Ingests only opaque window IDs, relative timestamps, categorical endpoint/MCC tokens, and numeric magnitudes—never PANs, SSNs, names, or IP addresses.</span>
+          <strong>Python Socket Guard</strong>
+          <span>The development demo blocks Python IPv4 and IPv6 socket creation. Use an isolated runtime for network enforcement. Audit output is written to disk.</span>
+        </div>
+        <div class="sr-item">
+          <strong>Signed Categorical Hashing</strong>
+          <span>Categorical fields (routes, endpoints, MCCs) convert immediately into domain-separated SHA-256 signed bit vectors alongside relative timestamps and numeric magnitudes; hashing is not anonymization. Minimize input data and protect audit and bundle files.</span>
+        </div>
+        <div class="sr-item">
+          <strong>On-Prem Recalibration &amp; Rollback Lifecycle</strong>
+          <span>Bank data science teams recalibrate locally inside their VPC via <code>tabsense audit</code>; each exported <code>.btr</code> bundle pins schema and lens digests for review; deployment and rollback procedures require local validation.</span>
         </div>
       </div>
     </section>
 
-    <section class="doc-section" id="cli">
-      <span class="sec-num">Section 04 · GitHub / CLI &amp; Telemetry Schema</span>
-      <h2>Local CLI Reference &amp; Zero-PII Input Mapping</h2>
+    <section class="doc-section" id="sidecar">
+      <span class="sec-num">Section 04 · Development preview · Sidecar API &amp; Telemetry Schema</span>
+      <h2>Localhost FastAPI + FastMCP Pod &amp; Data-minimized Column Contract</h2>
       <p class="sec-intro">
-        Test immediately with built-in synthetic banking telemetry (no internal approvals needed), or point the runner at an anonymized Parquet/CSV export from Splunk, Snowflake, or Kafka.
+        Run <code>core-btr</code> as a local development sidecar (<code>127.0.0.1:8000</code>; Linux ARM64 container verified) next to Java, Go, C++, or Python payment and auth services—or point <code>tabsense audit</code> at a data-minimized CSV export.
       </p>
 
       <div class="tech-grid">
         <div class="tech-box">
-          <h3>1. Synthetic &amp; Local Parquet Execution</h3>
-          <pre class="topology-pre" style="border:none;padding:0.5rem 0 0;background:transparent;"># Safe-harbor synthetic benchmark (zero bank data)
-tabsense-benchmark run --local --synthetic
-
-# Evaluate anonymized local auth or ISO 8583 export
-tabsense-benchmark run --local \
-  --input ./auth_windows.parquet \
-  --entity-col session_id \
-  --time-col event_ts \
-  --label-col regime</pre>
+          <h3>1. Local preview</h3>
+          <p>The released CLI provides the following local command after installation. The browser replay does not execute it. For REST and MCP, start the development service on localhost using <code>tabsense serve --host 127.0.0.1 --port 8000</code>; routes include <code>/health</code>, <code>/audit</code>, <code>/similar/{entity_id}</code>, <code>/match-window</code> and the streamable HTTP MCP mount <code>/mcp-server/mcp</code>. Do not expose an unauthenticated service. The byte-identical release candidate source was tested over real localhost HTTP from a non-root Linux ARM64 Docker container: REST health, audit, retrieval, invalid input handling, and all three MCP tools passed their smoke tests. This is not a production security validation.</p>
+          <pre class="topology-pre">tabsense demo --audit-out sr11_7_audit_artifact.json</pre>
         </div>
         <div class="tech-box">
-          <h3>2. Minimal Zero-PII Column Contract</h3>
-          <p style="margin-bottom:0.6rem;">Any sequential CSV or Parquet table with &ge;10 events per window:</p>
+          <h3>2. Minimal Data-minimized Column Contract</h3>
+          <p style="margin-bottom:0.6rem;">Use a CSV or event array with at least 4 events per window; the latest 80 are retained:</p>
           <ul class="plain-list" style="margin-top:0;">
             <li><code>entity_col</code>: Opaque session, token, or card-window hash</li>
-            <li><code>time_col</code>: ISO-8601 timestamp or epoch float/ms</li>
-            <li><code>categorical cols</code>: Endpoint route, auth channel, POS entry mode</li>
+            <li><code>time_col</code>: ISO-8601 timestamp (derives inter-event cadence &amp; clock phase)</li>
+            <li><code>categorical cols</code>: Endpoint route, auth channel, POS entry mode (hashed via SHA-256 bit vectors)</li>
             <li><code>numeric cols</code>: Amount (retaining <code>0.00</code>), latency, DOM count (retaining <code>NaN</code>)</li>
           </ul>
-          <p style="margin-top:0.65rem;font-family:var(--mono);font-size:0.78rem;">
-            CLI Source &amp; Checksums &rarr; <a href="https://github.com/aizzia" rel="noopener">github.com/aizzia</a>
+          <p style="margin-top:0.7rem;font-family:var(--mono);font-size:0.78rem;">
+            Public source &rarr; <a href="https://github.com/aizzia/core-btr" rel="noopener">github.com/aizzia/core-btr</a>
           </p>
+        </div>
+      </div>
+      <div class="cli-card" style="margin-top:1rem">
+        <div class="cli-header"><strong>Docker · tagged release source checkout</strong><button class="copy-btn" id="copyDockerBtn" type="button">Copy</button></div>
+        <div class="cli-body">
+          <pre class="cli-pre" id="dockerSnippet">git clone --branch v0.2.0 --single-branch https://github.com/aizzia/core-btr.git core-btr-v0.2.0
+cd core-btr-v0.2.0
+docker build -t core-btr:0.2.0 .
+docker run --rm --network none core-btr:0.2.0 id
+docker run --rm --network none core-btr:0.2.0 demo --audit-out '' --json
+# Separate localhost REST/MCP service (not network=none):
+docker run --rm -p 127.0.0.1:8000:8000 core-btr:0.2.0</pre>
+          <p class="cli-note">The published tag has the identical source tree to the verified Docker build. Run in a fresh directory. Building may download dependencies. The batch demonstration was verified with Docker network isolation and UID 10001; a separate HTTP smoke test used a dynamically assigned loopback port. Publishing a localhost port does not restrict outbound networking. Do not expose this unauthenticated development service.</p>
+        </div>
+      </div>
+      <div class="cli-card" style="margin-top:1rem">
+        <div class="cli-header"><strong>Synthetic ARTIQ benchmark · fresh working directory</strong><button class="copy-btn" id="copyArtiqBtn" type="button">Copy</button></div>
+        <div class="cli-body">
+          <pre class="cli-pre" id="artiqSnippet">python -m make_mock_artiq
+python -m artiq_h5_to_csv --h5-dir mock_duke_h5 --out scans.csv
+tabsense audit --csv scans.csv --entity-col rid --time-col shot_ts \
+  --label-col regime_tag --scarce-label scarce_aom_thermal_droop \
+  --novel-label novel_laser_unlock_spike --evaluation-bundle evaluation.btr \
+  --audit-out artiq-audit.json</pre>
+          <p class="cli-note">Run in a fresh working directory after installing the released PyPI distribution. This generates 295 synthetic scans, replacing the generator's own mock_duke_h5 directory. No real laboratory data is used. The pooled control uses the same input views.</p>
         </div>
       </div>
     </section>
 
     <section class="doc-section" id="licensing">
-      <span class="sec-num">Section 05 · Air-Gapped Licensing &amp; Open Science</span>
-      <h2>Predictable Annual Pod Licensing</h2>
+      <span class="sec-num">Section 05 · Commercial Licensing &amp; Research</span>
+      <h2>Commercial Pod Licensing, Small Business &amp; Open Science</h2>
 
       <div class="license-grid">
         <div class="license-box">
           <div class="rfc-meta" style="margin-bottom:0.2rem;">Commercial Auth &amp; Payment Rails</div>
           <div class="price-line">$35,000 – $150,000 / year</div>
           <p style="margin:0;color:var(--muted);font-size:0.89rem;">
-            Flat annual per-pod license sized by rail throughput. Deployed inside your VPC or bare-metal Artifactory with zero per-query or token fees.
+            Required for chartered financial institutions and organizations with &ge;100 workers or &ge;$1M (2019 CPI-adjusted) annual revenue. Flat annual per-pod license sized by rail throughput—deployed inside your VPC or bare-metal Artifactory with commercial terms per agreement.
           </p>
           <ul class="plain-list">
-            <li>Signed air-gapped Python wheel &amp; distroless OCI image (CycloneDX SBOM + SHA-256)</li>
-            <li>SR 11-7 model validation documentation &amp; hardest-impostor calibration suite</li>
-            <li>Direct principal engineering support (Charlotte Metro / Remote): <a href="mailto:engineering@tabsense.io">engineering@tabsense.io</a></li>
+            <li>Released Python wheel; verified non-root Docker build (<code>core-btr/safe-bundle-v2</code>, zero pickle)</li>
+            <li>Technical audit artifact and calibration support</li>
+            <li>Direct principal engineering &amp; licensing: <a href="mailto:engineering@tabsense.io">engineering@tabsense.io</a></li>
           </ul>
         </div>
 
         <div class="community-box">
-          <div class="rfc-meta" style="margin-bottom:0.2rem;">Community Contribution · Open Science</div>
-          <h3 style="margin:0.2rem 0 0.55rem;font-size:1.05rem;">Quantum &amp; Academic Laboratories</h3>
+          <div class="rfc-meta" style="margin-bottom:0.2rem;">PolyForm Small Business 1.0.0 &amp; Academic Grant</div>
+          <h3 style="margin:0.2rem 0 0.55rem;font-size:1.05rem;">Small Businesses, Quantum &amp; Public Labs</h3>
           <p style="margin:0;color:var(--muted);font-size:0.87rem;">
-            <code>core-btr</code> was forged on native ARTIQ <code>.h5</code> trapped-ion sweeps to separate dark-ion <code>0</code> photon counts from missing cryogenic telemetry.
-            We provide no-cost research licenses to accredited universities and public national laboratories.
+            <code>core-btr</code> is source-available under the <strong>PolyForm Small Business License 1.0.0</strong> (&lt;100 workers &amp; &lt;$1M 2019 CPI-adjusted annual revenue). Accredited universities and public national laboratories also receive a free supplemental non-commercial scientific research grant.
           </p>
           <p style="margin:0.8rem 0 0;font-family:var(--mono);font-size:0.78rem;">
-            Academic Licensing &rarr; <a href="mailto:research@tabsense.io">research@tabsense.io</a>
+            Academic &amp; Lab Inquiries &rarr; <a href="mailto:research@tabsense.io">research@tabsense.io</a>
           </p>
         </div>
       </div>
@@ -757,10 +1159,9 @@ tabsense-benchmark run --local \
 
     <section class="doc-section" id="procurement" style="border-bottom: none;">
       <span class="sec-num">Section 06 · Vendor Onboarding &amp; Third-Party Risk (TPRM)</span>
-      <h2>Proportionate Low-Tier Software Onboarding (Aizzia, LLC)</h2>
+      <h2>Vendor Review (Aizzia, LLC)</h2>
       <p class="sec-intro">
-        TabSense and <code>core-btr</code> are commercially licensed by <strong>Aizzia, LLC</strong>. Because execution is 100% on-premise with zero data egress and zero fourth-party cloud subcontractors,
-        deployments qualify under low-custody licensed binary classifications rather than SaaS data-processor tiers.
+        TabSense and <code>core-btr</code> are commercially licensed by <strong>Aizzia, LLC</strong>. The local retrieval design can be reviewed for a customer-controlled deployment. Each institution determines its own vendor risk classification, data handling and deployment requirements.
       </p>
 
       <div class="table-wrap">
@@ -776,17 +1177,17 @@ tabsense-benchmark run --local \
             <tr>
               <td><strong>Contracting Legal Entity</strong></td>
               <td><strong>Aizzia, LLC</strong> (d/b/a TabSense)<br><span style="color:var(--muted);font-size:0.78rem;">Wyoming Limited Liability Company · Principal Engineering Office: Cornelius / Charlotte Metro, NC</span></td>
-              <td class="mono-cell">W-9, D-U-N-S, Certificate of Good Standing &amp; COI</td>
+              <td class="mono-cell">Contact licensing for available documentation</td>
             </tr>
             <tr>
               <td><strong>GLBA &amp; Customer Data Custody</strong></td>
-              <td><strong>Zero NPI Access / Zero Hosting</strong><br><span style="color:var(--muted);font-size:0.78rem;">All inference occurs inside bank-owned RAM. Aizzia, LLC never receives or stores customer records.</span></td>
-              <td class="mono-cell"><span class="status-pass">NO_EXTERNAL_DATA_CUSTODY</span></td>
+              <td><strong>Customer-controlled deployment</strong><br><span style="color:var(--muted);font-size:0.78rem;">Inference can run locally; deployment and data handling depend on customer controls.</span></td>
+              <td class="mono-cell"><span class="status-pass">Customer-specific review</span></td>
             </tr>
             <tr>
-              <td><strong>Supply Chain &amp; Subcontractors</strong></td>
-              <td><strong>Self-Contained Binary / Wheel</strong><br><span style="color:var(--muted);font-size:0.78rem;">Zero fourth-party SaaS/LLM dependencies; deterministic NumPy/SciPy numerical runtime.</span></td>
-              <td class="mono-cell">CycloneDX SBOM + Zero-Subcontractor Attestation</td>
+              <td><strong>Supply Chain &amp; Runtime Security</strong></td>
+              <td><strong>Pickle-Free Frozen Set Transformer Pod (<code>safe-bundle-v2</code>)</strong><br><span style="color:var(--muted);font-size:0.78rem;">CPU-only PyTorch Set Transformer + NumPy/SciPy + FastAPI/FastMCP. Zero Python <code>pickle</code> deserialization (<code>allow_pickle=False</code>), cold-start SHA-256 verification, verified non-root Linux ARM64 container. No external LLM is needed for the demonstrated retrieval.</span></td>
+              <td class="mono-cell">SHA-256 lens and artifact checksums</td>
             </tr>
           </tbody>
         </table>
@@ -800,103 +1201,696 @@ tabsense-benchmark run --local \
       <span>Formed in Wyoming &middot; Principal Office: Cornelius / Charlotte Metro, NC &middot; <a href="mailto:legal@tabsense.io">legal@tabsense.io</a></span>
     </div>
     <div style="text-align: right;">
-      <span>Static Zero-Cookie HTML &middot; Zero Third-Party Scripts &middot; Zero Network Egress</span><br>
+      <span>Static HTML · Browser replay</span><br>
       <span>&copy; 2026 Aizzia, LLC. All rights reserved.</span>
     </div>
   </footer>
 
   <script>
-    const cases = {
-      agent: `{
-  "input_window": [
-    {"dt_ms": 240, "step": "token_refresh", "amt": 0.0,   "dom_ev": 0},
-    {"dt_ms": 255, "step": "acct_summary",  "amt": 0.0,   "dom_ev": 0},
-    {"dt_ms": 248, "step": "bill_schedule", "amt": 145.2, "dom_ev": 0}
-  ],
-  "orthogonal_lens_projection_64d": {
-    "cadence_rhythm": 0.982,
-    "ordered_transitions": 0.964,
-    "zero_vs_null": "EXPLICIT_0.0_SIGNAL_RETAINED",
-    "role_value_binding": 0.951,
-    "max_pairwise_spearman_rho": 0.427
+    const CASES = {
+  "agent": {
+    "order": 1,
+    "cpuMs": "8.65 ms",
+    "legacyBadge": "Hypothetical lockout",
+    "legacyClass": "badge-hold",
+    "legacySub": "A hypothetical rule could flag zero DOM events; no WAF was tested.",
+    "btrBadge": "OK \u00b7 5 returned",
+    "btrClass": "badge-pass",
+    "btrSub": "Synthetic matched cohort: authorized_customer_agent. Not an authorization verdict.",
+    "scoreSummary": "Weighted cosine: 0.9906 | global cutoff: 0.6979",
+    "rows": [
+      {
+        "dt": "0",
+        "ch": "web_chrome / token_refresh",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "240",
+        "ch": "web_chrome / acct_summary",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "255",
+        "ch": "web_chrome / bill_schedule",
+        "pos": "90_api",
+        "amt": "145.20",
+        "dom": "0"
+      },
+      {
+        "dt": "248",
+        "ch": "web_chrome / logout",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "247",
+        "ch": "web_chrome / token_refresh",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "250",
+        "ch": "web_chrome / acct_summary",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "252",
+        "ch": "web_chrome / bill_schedule",
+        "pos": "90_api",
+        "amt": "210.50",
+        "dom": "0"
+      },
+      {
+        "dt": "246",
+        "ch": "web_chrome / logout",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      }
+    ],
+    "lenses": [
+      {
+        "name": "zero_vs_null",
+        "val": 1.0
+      },
+      {
+        "name": "how_scale",
+        "val": 0.998
+      },
+      {
+        "name": "who_roles",
+        "val": 0.9926
+      },
+      {
+        "name": "role_value_binding",
+        "val": 0.9901
+      },
+      {
+        "name": "seasonal_phase",
+        "val": 0.3702
+      }
+    ],
+    "json": "{\n  \"status\": \"OK\",\n  \"admitted_sense_count\": 5,\n  \"tau_cutoff\": 0.6979,\n  \"count\": 5,\n  \"matches\": [\n    {\n      \"entity_id\": \"author_049\",\n      \"rrf_score\": 0.014999,\n      \"weighted_cosine\": 0.9906,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.998,\n        \"who_roles\": 0.9926,\n        \"role_value_binding\": 0.9901,\n        \"seasonal_phase\": 0.3702\n      }\n    },\n    {\n      \"entity_id\": \"author_058\",\n      \"rrf_score\": 0.014709,\n      \"weighted_cosine\": 0.9944,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.9992,\n        \"how_scale\": 0.9972,\n        \"who_roles\": 0.9928,\n        \"role_value_binding\": 0.9919,\n        \"seasonal_phase\": 0.8463\n      }\n    },\n    {\n      \"entity_id\": \"author_057\",\n      \"rrf_score\": 0.014505,\n      \"weighted_cosine\": 0.9852,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.9992,\n        \"how_scale\": 0.9967,\n        \"who_roles\": 0.9926,\n        \"role_value_binding\": 0.9924,\n        \"seasonal_phase\": -0.2896\n      }\n    },\n    {\n      \"entity_id\": \"author_022\",\n      \"rrf_score\": 0.013876,\n      \"weighted_cosine\": 0.9902,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.9982,\n        \"how_scale\": 0.9986,\n        \"who_roles\": 0.9905,\n        \"role_value_binding\": 0.9763,\n        \"seasonal_phase\": 0.8019\n      }\n    },\n    {\n      \"entity_id\": \"author_031\",\n      \"rrf_score\": 0.013738,\n      \"weighted_cosine\": 0.9845,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.997,\n        \"how_scale\": 0.9974,\n        \"who_roles\": 0.9953,\n        \"role_value_binding\": 0.9462,\n        \"seasonal_phase\": 0.8402\n      }\n    }\n  ],\n  \"lens_hashes\": {\n    \"how_scale\": \"7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a\",\n    \"role_value_binding\": \"1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60\",\n    \"seasonal_phase\": \"80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7\",\n    \"who_roles\": \"4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154\",\n    \"zero_vs_null\": \"d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd\"\n  }\n}"
   },
-  "verdict": {
-    "constellation_score": 0.9614,
-    "tau_cutoff": 0.9120,
-    "status": "ALLOW_STAGE1_HIGHWAY",
-    "matched_regime": "authorized_customer_agent",
-    "cpu_time_ms": 3.41
-  }
-}`,
-      ato: `{
-  "input_window": [
-    {"dt_ms": 18,  "step": "login_mfa",      "amt": null,   "dom_ev": 0},
-    {"dt_ms": 14,  "step": "pw_reset_probe", "amt": 0.0,    "dom_ev": 0},
-    {"dt_ms": 29,  "step": "wire_add_payee", "amt": 9850.0, "dom_ev": null}
-  ],
-  "orthogonal_lens_projection_64d": {
-    "cadence_rhythm": 0.412,
-    "ordered_transitions": 0.509,
-    "zero_vs_null": "NAN_TELEMETRY_DROPOUT_DETECTED",
-    "role_value_binding": 0.588,
-    "max_pairwise_spearman_rho": 0.427
+  "iso8583": {
+    "order": 2,
+    "cpuMs": "7.94 ms",
+    "legacyBadge": "Hypothetical signal loss",
+    "legacyClass": "badge-hold",
+    "legacySub": "A representation that omits the zero/null distinction could lose this signal.",
+    "btrBadge": "OK \u00b7 5 returned",
+    "btrClass": "badge-pass",
+    "btrSub": "Synthetic matched cohort: iso8583_card_test_burst. Not an authorization verdict.",
+    "scoreSummary": "Weighted cosine: 0.9820 | global cutoff: 0.6979",
+    "rows": [
+      {
+        "dt": "0",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "95",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "102",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "105",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "108",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "105",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "105",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "489.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "105",
+        "ch": "iso8583_ecom / card_auth",
+        "pos": "81_ecom",
+        "amt": "612.00",
+        "dom": "NaN"
+      }
+    ],
+    "lenses": [
+      {
+        "name": "zero_vs_null",
+        "val": 1.0
+      },
+      {
+        "name": "how_scale",
+        "val": 0.9673
+      },
+      {
+        "name": "who_roles",
+        "val": 1.0
+      },
+      {
+        "name": "role_value_binding",
+        "val": 0.9998
+      },
+      {
+        "name": "seasonal_phase",
+        "val": -0.1333
+      }
+    ],
+    "json": "{\n  \"status\": \"OK\",\n  \"admitted_sense_count\": 5,\n  \"tau_cutoff\": 0.6979,\n  \"count\": 5,\n  \"matches\": [\n    {\n      \"entity_id\": \"iso858_016\",\n      \"rrf_score\": 0.015395,\n      \"weighted_cosine\": 0.982,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.9673,\n        \"who_roles\": 1.0,\n        \"role_value_binding\": 0.9998,\n        \"seasonal_phase\": -0.1333\n      }\n    },\n    {\n      \"entity_id\": \"iso858_036\",\n      \"rrf_score\": 0.014514,\n      \"weighted_cosine\": 0.9801,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.9292,\n        \"who_roles\": 1.0,\n        \"role_value_binding\": 0.9997,\n        \"seasonal_phase\": 0.9136\n      }\n    },\n    {\n      \"entity_id\": \"iso858_034\",\n      \"rrf_score\": 0.0145,\n      \"weighted_cosine\": 0.9742,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.9198,\n        \"who_roles\": 1.0,\n        \"role_value_binding\": 0.9997,\n        \"seasonal_phase\": 0.4951\n      }\n    },\n    {\n      \"entity_id\": \"iso858_060\",\n      \"rrf_score\": 0.014316,\n      \"weighted_cosine\": 0.9641,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.9979,\n        \"who_roles\": 0.8873,\n        \"role_value_binding\": 0.9677,\n        \"seasonal_phase\": 0.6971\n      }\n    },\n    {\n      \"entity_id\": \"iso858_030\",\n      \"rrf_score\": 0.014023,\n      \"weighted_cosine\": 0.965,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 1.0,\n        \"how_scale\": 0.8767,\n        \"who_roles\": 1.0,\n        \"role_value_binding\": 0.9993,\n        \"seasonal_phase\": 0.8039\n      }\n    }\n  ],\n  \"lens_hashes\": {\n    \"how_scale\": \"7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a\",\n    \"role_value_binding\": \"1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60\",\n    \"seasonal_phase\": \"80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7\",\n    \"who_roles\": \"4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154\",\n    \"zero_vs_null\": \"d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd\"\n  }\n}"
   },
-  "verdict": {
-    "constellation_score": 0.6108,
-    "tau_cutoff": 0.9120,
-    "status": "EMPTY_BELOW_CUTOFF",
-    "matched_regime": null,
-    "stage2_offramp": "STEP_UP_MFA_AND_SOC_QUEUE",
-    "cpu_time_ms": 3.62
-  }
-}`,
-      iso8583: `{
-  "input_window": [
-    {"dt_ms": 95,  "mcc": "5734", "amt": 0.00,  "pos_mode": "81_ecom"},
-    {"dt_ms": 102, "mcc": "5734", "amt": 0.00,  "pos_mode": "81_ecom"},
-    {"dt_ms": 110, "mcc": "5999", "amt": 489.0, "pos_mode": "81_ecom"}
-  ],
-  "orthogonal_lens_projection_64d": {
-    "cadence_rhythm": 0.485,
-    "ordered_transitions": 0.612,
-    "zero_vs_null": "EXPLICIT_0.00_CARD_TEST_SEQUENCE",
-    "how_scale": 0.534,
-    "max_pairwise_spearman_rho": 0.427
+  "scarce": {
+    "order": 3,
+    "cpuMs": "7.49 ms",
+    "legacyBadge": "Unthresholded top-K",
+    "legacyClass": "badge-hold",
+    "legacySub": "An unthresholded ranker fills available slots, even with few same-cohort twins.",
+    "btrBadge": "OK \u00b7 1 returned",
+    "btrClass": "badge-pass",
+    "btrSub": "Synthetic matched cohort: scarce_open_banking_sync. Not an authorization verdict.",
+    "scoreSummary": "Weighted cosine: 0.7176 | global cutoff: 0.6979",
+    "rows": [
+      {
+        "dt": "0",
+        "ch": "api_gateway / token_refresh",
+        "pos": "90_api",
+        "amt": "0.00",
+        "dom": "0"
+      },
+      {
+        "dt": "110",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "110",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "115",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "110",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "115",
+        "ch": "api_gateway / acct_summary",
+        "pos": "90_api",
+        "amt": "NaN",
+        "dom": "0"
+      }
+    ],
+    "lenses": [
+      {
+        "name": "zero_vs_null",
+        "val": 0.9975
+      },
+      {
+        "name": "how_scale",
+        "val": 1.0
+      },
+      {
+        "name": "who_roles",
+        "val": 0.821
+      },
+      {
+        "name": "role_value_binding",
+        "val": -0.0614
+      },
+      {
+        "name": "seasonal_phase",
+        "val": -0.4292
+      }
+    ],
+    "json": "{\n  \"status\": \"OK\",\n  \"admitted_sense_count\": 5,\n  \"tau_cutoff\": 0.6979,\n  \"count\": 1,\n  \"matches\": [\n    {\n      \"entity_id\": \"scarce_009\",\n      \"rrf_score\": 0.01416,\n      \"weighted_cosine\": 0.7176,\n      \"lens_contributions\": {\n        \"zero_vs_null\": 0.9975,\n        \"how_scale\": 1.0,\n        \"who_roles\": 0.821,\n        \"role_value_binding\": -0.0614,\n        \"seasonal_phase\": -0.4292\n      }\n    }\n  ],\n  \"lens_hashes\": {\n    \"how_scale\": \"7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a\",\n    \"role_value_binding\": \"1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60\",\n    \"seasonal_phase\": \"80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7\",\n    \"who_roles\": \"4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154\",\n    \"zero_vs_null\": \"d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd\"\n  }\n}"
   },
-  "verdict": {
-    "constellation_score": 0.5842,
-    "tau_cutoff": 0.9278,
-    "status": "EMPTY_BELOW_CUTOFF",
-    "matched_regime": null,
-    "stage2_offramp": "ROUTE_3DS2_OR_VELOCITY_DECLINE",
-    "cpu_time_ms": 3.18
+  "ato": {
+    "order": 4,
+    "cpuMs": "7.08 ms",
+    "legacyBadge": "No refusal threshold",
+    "legacyClass": "badge-hold",
+    "legacySub": "The pooled comparator does not implement novel-window rejection.",
+    "btrBadge": "EMPTY_BELOW_CUTOFF \u00b7 0 returned",
+    "btrClass": "badge-hold",
+    "btrSub": "No candidate cleared the calibrated stopping and veto rules. No downstream action was executed.",
+    "scoreSummary": "No returned candidate; no per-lens result displayed.",
+    "rows": [
+      {
+        "dt": "0",
+        "ch": "web_chrome / login_mfa",
+        "pos": "00_web",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "18",
+        "ch": "web_chrome / acct_summary",
+        "pos": "00_web",
+        "amt": "0.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "64182",
+        "ch": "web_chrome / wire_payee",
+        "pos": "00_web",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "15",
+        "ch": "web_chrome / login_mfa",
+        "pos": "00_web",
+        "amt": "9850.00",
+        "dom": "NaN"
+      },
+      {
+        "dt": "16",
+        "ch": "web_chrome / acct_summary",
+        "pos": "00_web",
+        "amt": "NaN",
+        "dom": "0"
+      },
+      {
+        "dt": "68569",
+        "ch": "web_chrome / wire_payee",
+        "pos": "00_web",
+        "amt": "12400.00",
+        "dom": "NaN"
+      }
+    ],
+    "lenses": [],
+    "json": "{\n  \"status\": \"EMPTY_BELOW_CUTOFF\",\n  \"admitted_sense_count\": 5,\n  \"tau_cutoff\": 0.6979,\n  \"count\": 0,\n  \"matches\": [],\n  \"lens_hashes\": {\n    \"how_scale\": \"7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a\",\n    \"role_value_binding\": \"1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60\",\n    \"seasonal_phase\": \"80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7\",\n    \"who_roles\": \"4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154\",\n    \"zero_vs_null\": \"d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd\"\n  }\n}"
   }
-}`
-    };
+};
 
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('inspectorOutput').textContent = cases[btn.dataset.case];
+    const AUDIT_JSON = `{
+  "artifact_schema": "tabsense/sr11-7-audit/v1",
+  "engine": "core-btr",
+  "engine_version": "0.2.0",
+  "bundle_format": "core-btr/safe-bundle-v2",
+  "pickle_deserialization": "DISABLED (allow_pickle=False)",
+  "network_egress_policy": "PYTHON_SOCKET_GUARD_AF_INET_AF_INET6",
+  "data_handling": "Caller must minimize sensitive data; hashing is not anonymization.",
+  "bundle_sha256": "9a180e7f8b8013855c49dc7863ecbc49a07fd865edce644af0f706dfa2e65dca",
+  "schema_contract": {
+    "schema_sha256": "c48629a2a2a7db6f8252d5f0f8b0c61d049d76ba5044f35f3944ed7cd89be141",
+    "entity_col": "window_id",
+    "time_col": "event_ts",
+    "role_cols": [
+      "channel",
+      "step_code",
+      "pos_mode"
+    ],
+    "num_cols": [
+      "amount_usd",
+      "dom_events"
+    ],
+    "max_tokens": 80,
+    "min_tokens": 4,
+    "role_hash_bits": 32,
+    "num_medians": {
+      "amount_usd": 0.0,
+      "dom_events": 0.0
+    },
+    "num_iqrs": {
+      "amount_usd": 369.43329478532746,
+      "dom_events": 5.0
+    }
+  },
+  "differentiation_contract": {
+    "admitted_lenses": [
+      "zero_vs_null",
+      "how_scale",
+      "who_roles",
+      "role_value_binding",
+      "seasonal_phase"
+    ],
+    "admitted_count": 5,
+    "rejected_lenses": {
+      "cadence_rhythm": "REDUNDANT_WITH_zero_vs_null (|rho|=0.788 > 0.6)",
+      "extrema_lifecycle": "REDUNDANT_WITH_zero_vs_null (|rho|=0.681 > 0.6)",
+      "ordered_transitions": "REDUNDANT_WITH_zero_vs_null (|rho|=0.848 > 0.6)"
+    },
+    "max_pairwise_spearman_rho": 0.5243,
+    "spearman_ceiling": 0.6,
+    "min_senses_floor": 5,
+    "tau_cutoff": 0.6979,
+    "lens_weights": {
+      "how_scale": 0.2701,
+      "role_value_binding": 0.2159,
+      "seasonal_phase": 0.008,
+      "who_roles": 0.2299,
+      "zero_vs_null": 0.2761
+    },
+    "per_lens_veto_floors": {
+      "how_scale": 0.8386,
+      "role_value_binding": -0.5865,
+      "seasonal_phase": -1.0,
+      "who_roles": -0.8215,
+      "zero_vs_null": 0.9937
+    }
+  },
+  "frozen_lens_sha256": {
+    "how_scale": "7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a",
+    "role_value_binding": "1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60",
+    "seasonal_phase": "80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7",
+    "who_roles": "4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154",
+    "zero_vs_null": "d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd"
+  },
+  "indexed_entities": 123,
+  "verification_summary": {
+    "suite": "banking_auth_and_iso8583_v1",
+    "elapsed_seconds": 2.11,
+    "ordinary_requested": 400,
+    "ordinary_correct": 374,
+    "ordinary_missing_slots": 26,
+    "ordinary_empty_queries": 0,
+    "ordinary_correct_returned": "374/374",
+    "ordinary_returned_precision": 1.0,
+    "ordinary_false_hits": 0,
+    "scarce_gate": "5/5",
+    "novel_ato_refusal": "10/10",
+    "mean_live_cpu_ms": 8.347,
+    "p95_live_cpu_ms": 9.036,
+    "live_latency": {
+      "samples": 60,
+      "mean_ms": 8.347,
+      "median_ms": 8.416,
+      "p95_ms": 9.036,
+      "p99_ms": 9.164,
+      "raw_ms": [
+        7.941875,
+        8.819708,
+        8.609208,
+        7.800584,
+        8.694042,
+        8.025667,
+        9.095084,
+        8.417834,
+        8.551666,
+        8.243542,
+        8.540167,
+        7.931959,
+        8.828,
+        8.145541,
+        8.653042,
+        8.783917,
+        8.90475,
+        8.650541,
+        8.254333,
+        8.82425,
+        8.64,
+        8.595042,
+        8.413417,
+        8.156125,
+        7.906541,
+        7.547083,
+        7.9055,
+        9.233333,
+        8.618,
+        8.017791,
+        8.999083,
+        9.033208,
+        9.115167,
+        8.42275,
+        8.848291,
+        8.518,
+        8.920167,
+        8.278417,
+        8.550375,
+        8.436667,
+        8.546541,
+        8.51825,
+        8.264708,
+        8.125875,
+        7.962333,
+        8.511583,
+        7.841792,
+        8.384084,
+        8.265959,
+        7.708875,
+        8.357042,
+        8.240625,
+        8.246375,
+        7.643,
+        7.756833,
+        7.84375,
+        7.430916,
+        7.403583,
+        8.506,
+        7.375416
+      ],
+      "repeats_per_window": 10,
+      "warmups_per_window": 3,
+      "windows": [
+        {
+          "cohort": "authorized_customer_agent",
+          "entity": "author_008"
+        },
+        {
+          "cohort": "corporate_zba_sweep",
+          "entity": "corpor_001"
+        },
+        {
+          "cohort": "human_retail_session",
+          "entity": "human__013"
+        },
+        {
+          "cohort": "iso8583_card_test_burst",
+          "entity": "iso858_009"
+        },
+        {
+          "cohort": "novel_disguised_ato_dropout",
+          "entity": "novel__000"
+        },
+        {
+          "cohort": "scarce_open_banking_sync",
+          "entity": "scarce_000"
+        }
+      ],
+      "top_k": 10
+    }
+  }
+}`;
+
+    const CASE_KEYS = ["agent", "iso8583", "scarce", "ato"];
+    let activeCase = "agent";
+    let activeView = "live";
+    let isPlaying = true;
+    let replayTimer = null;
+
+    function formatCell(val) {
+      if (val === "0.00" || val === "0") {
+        return '<span class="tok-zero">' + val + "</span>";
+      }
+      if (val === "NaN") {
+        return '<span class="tok-nan">NaN</span>';
+      }
+      return val;
+    }
+
+    function renderCase() {
+      const c = CASES[activeCase];
+      document.getElementById("replayStepLbl").textContent = "Window " + c.order + " / 4";
+      document.getElementById("cpuCounter").textContent = c.cpuMs;
+      document.getElementById("replayProgress").style.width = (c.order * 25) + "%";
+
+      document.querySelectorAll(".scenario-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.case === activeCase);
+      });
+
+      const legBadge = document.getElementById("legacyBadge");
+      legBadge.textContent = c.legacyBadge;
+      legBadge.className = "verdict-badge " + c.legacyClass;
+      document.getElementById("legacySub").textContent = c.legacySub;
+
+      const btrBadge = document.getElementById("btrBadge");
+      btrBadge.textContent = c.btrBadge;
+      btrBadge.className = "verdict-badge " + c.btrClass;
+      document.getElementById("btrSub").textContent = c.btrSub;
+      document.getElementById("scoreSummary").textContent = c.scoreSummary;
+
+      document.getElementById("windowRows").innerHTML = c.rows
+        .map(
+          (r) =>
+            "<tr><td>" +
+            r.dt +
+            "</td><td>" +
+            r.ch +
+            "</td><td>" +
+            r.pos +
+            "</td><td>" +
+            formatCell(r.amt) +
+            "</td><td>" +
+            formatCell(r.dom) +
+            "</td></tr>"
+        )
+        .join("");
+
+      document.getElementById("lensBars").innerHTML = !c.lenses.length ? "<p>No returned candidate.</p>" : c.lenses
+        .map((l) => {
+          const pct = Math.max(4, Math.min(100, Math.round(Math.abs(l.val) * 100)));
+          const barCls = l.veto ? "lens-bar veto" : l.val < 0 ? "lens-bar neg" : "lens-bar";
+          return (
+            '<div class="lens-row">' +
+            '<span class="lens-name">' + l.name + "</span>" +
+            '<div class="lens-track"><div class="' + barCls + '" style="width:' + pct + '%"></div></div>' +
+            '<span class="lens-score">' + l.val.toFixed(3) + "</span>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      if (activeView === "json") {
+        document.getElementById("jsonView").textContent = c.json;
+      } else if (activeView === "audit") {
+        document.getElementById("jsonView").textContent = AUDIT_JSON;
+      }
+    }
+
+    function renderViewMode() {
+      document.querySelectorAll(".subview-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === activeView);
+      });
+      const liveEl = document.getElementById("liveView");
+      const jsonEl = document.getElementById("jsonView");
+      if (activeView === "live") {
+        liveEl.style.display = "block";
+        jsonEl.style.display = "none";
+      } else {
+        liveEl.style.display = "none";
+        jsonEl.style.display = "block";
+        jsonEl.textContent = activeView === "json" ? CASES[activeCase].json : AUDIT_JSON;
+      }
+    }
+
+    function setPlaying(next) {
+      isPlaying = next;
+      const btn = document.getElementById("playToggleBtn");
+      if (isPlaying) {
+        btn.innerHTML = "&#9646;&#9646; Pause 20s Replay";
+        if (replayTimer) clearInterval(replayTimer);
+        replayTimer = setInterval(() => {
+          const nextIdx = (CASE_KEYS.indexOf(activeCase) + 1) % CASE_KEYS.length;
+          activeCase = CASE_KEYS[nextIdx];
+          renderCase();
+        }, 5000);
+      } else {
+        btn.innerHTML = "&#9654; Resume 20s Replay";
+        if (replayTimer) {
+          clearInterval(replayTimer);
+          replayTimer = null;
+        }
+      }
+    }
+
+    document.querySelectorAll(".scenario-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setPlaying(false);
+        activeCase = btn.dataset.case;
+        renderCase();
       });
     });
 
-    document.getElementById('copyCliBtn').addEventListener('click', function () {
-      const text = document.getElementById('cliSnippet').innerText;
-      navigator.clipboard.writeText(text).then(() => {
+    document.querySelectorAll(".subview-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.view !== "live") setPlaying(false);
+        activeView = btn.dataset.view;
+        renderViewMode();
+      });
+    });
+
+    document.getElementById("playToggleBtn").addEventListener("click", () => {
+      setPlaying(!isPlaying);
+    });
+
+    document.getElementById("runDemoHeroBtn").addEventListener("click", () => {
+      activeCase = "agent";
+      activeView = "live";
+      renderViewMode();
+      renderCase();
+      setPlaying(true);
+      document.getElementById("replayWidget").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function copyCommand(buttonId, snippetId) {
+    document.getElementById(buttonId).addEventListener("click", function () {
+      const text = document.getElementById(snippetId).textContent;
+      Promise.resolve().then(() => {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        return navigator.clipboard.writeText(text);
+      }).then(() => {
         const orig = this.textContent;
-        this.textContent = 'Copied';
+        this.textContent = "Copied";
         setTimeout(() => { this.textContent = orig; }, 1600);
+      }).catch(() => {
+        this.textContent = "Select & copy command";
+        const range = document.createRange(); range.selectNodeContents(document.getElementById(snippetId));
+        const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
       });
     });
 
-    document.getElementById('themeToggle').addEventListener('click', function () {
+    }
+    copyCommand("copyCliBtn", "cliSnippet");
+    copyCommand("copyArtiqBtn", "artiqSnippet");
+    copyCommand("copyDockerBtn", "dockerSnippet");
+
+    document.getElementById("themeToggle").addEventListener("click", function () {
       const body = document.body;
-      const next = body.getAttribute('data-theme') === 'slate' ? 'paper' : 'slate';
-      body.setAttribute('data-theme', next);
-      this.textContent = next === 'slate' ? 'Paper View' : 'Slate View';
+      const next = body.getAttribute("data-theme") === "slate" ? "paper" : "slate";
+      body.setAttribute("data-theme", next);
+      this.textContent = next === "slate" ? "Paper View" : "Slate View";
     });
+
+    renderCase();
+    renderViewMode();
+    setPlaying(true);
   </script>
 </body>
 </html>
