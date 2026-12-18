@@ -1,0 +1,547 @@
+{
+  "release": "0.2.0",
+  "synthetic_seed": 2026,
+  "split_seed": 42,
+  "index_size": 123,
+  "top_k": 5,
+  "bundle_sha256": "9a180e7f8b8013855c49dc7863ecbc49a07fd865edce644af0f706dfa2e65dca",
+  "cases": {
+    "01_delegated_agent": {
+      "events": [
+        {
+          "event_ts": "2026-11-30T14:00:00.000Z",
+          "channel": "web_chrome",
+          "step_code": "token_refresh",
+          "pos_mode": "90_api",
+          "amount_usd": 0.0,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:00:00.240Z",
+          "channel": "web_chrome",
+          "step_code": "acct_summary",
+          "pos_mode": "90_api",
+          "amount_usd": 0.0,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:00:00.495Z",
+          "channel": "web_chrome",
+          "step_code": "bill_schedule",
+          "pos_mode": "90_api",
+          "amount_usd": 145.2,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:00:00.743Z",
+          "channel": "web_chrome",
+          "step_code": "logout",
+          "pos_mode": "90_api",
+          "amount_usd": 0.0,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:00:00.990Z",
+          "channel": "web_chrome",
+          "step_code": "token_refresh",
+          "pos_mode": "90_api",
+          "amount_usd": 0.0,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:00:01.240Z",
+          "channel": "web_chrome",
+          "step_code": "acct_summary",
+          "pos_mode": "90_api",
+          "amount_usd": 0.0,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:00:01.492Z",
+          "channel": "web_chrome",
+          "step_code": "bill_schedule",
+          "pos_mode": "90_api",
+          "amount_usd": 210.5,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:00:01.738Z",
+          "channel": "web_chrome",
+          "step_code": "logout",
+          "pos_mode": "90_api",
+          "amount_usd": 0.0,
+          "dom_events": 0.0
+        }
+      ],
+      "pooled_knn": [
+        {
+          "entity_id": "author_049",
+          "cohort": "authorized_customer_agent"
+        },
+        {
+          "entity_id": "author_058",
+          "cohort": "authorized_customer_agent"
+        },
+        {
+          "entity_id": "author_048",
+          "cohort": "authorized_customer_agent"
+        },
+        {
+          "entity_id": "author_057",
+          "cohort": "authorized_customer_agent"
+        },
+        {
+          "entity_id": "author_009",
+          "cohort": "authorized_customer_agent"
+        }
+      ],
+      "core_btr": {
+        "status": "OK",
+        "admitted_sense_count": 5,
+        "tau_cutoff": 0.6979,
+        "count": 5,
+        "matches": [
+          {
+            "entity_id": "author_049",
+            "rrf_score": 0.014999,
+            "weighted_cosine": 0.9906,
+            "lens_contributions": {
+              "zero_vs_null": 1.0,
+              "how_scale": 0.998,
+              "who_roles": 0.9926,
+              "role_value_binding": 0.9901,
+              "seasonal_phase": 0.3702
+            }
+          },
+          {
+            "entity_id": "author_058",
+            "rrf_score": 0.014709,
+            "weighted_cosine": 0.9944,
+            "lens_contributions": {
+              "zero_vs_null": 0.9992,
+              "how_scale": 0.9972,
+              "who_roles": 0.9928,
+              "role_value_binding": 0.9919,
+              "seasonal_phase": 0.8463
+            }
+          },
+          {
+            "entity_id": "author_057",
+            "rrf_score": 0.014505,
+            "weighted_cosine": 0.9852,
+            "lens_contributions": {
+              "zero_vs_null": 0.9992,
+              "how_scale": 0.9967,
+              "who_roles": 0.9926,
+              "role_value_binding": 0.9924,
+              "seasonal_phase": -0.2896
+            }
+          },
+          {
+            "entity_id": "author_022",
+            "rrf_score": 0.013876,
+            "weighted_cosine": 0.9902,
+            "lens_contributions": {
+              "zero_vs_null": 0.9982,
+              "how_scale": 0.9986,
+              "who_roles": 0.9905,
+              "role_value_binding": 0.9763,
+              "seasonal_phase": 0.8019
+            }
+          },
+          {
+            "entity_id": "author_031",
+            "rrf_score": 0.013738,
+            "weighted_cosine": 0.9845,
+            "lens_contributions": {
+              "zero_vs_null": 0.997,
+              "how_scale": 0.9974,
+              "who_roles": 0.9953,
+              "role_value_binding": 0.9462,
+              "seasonal_phase": 0.8402
+            }
+          }
+        ],
+        "lens_hashes": {
+          "how_scale": "7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a",
+          "role_value_binding": "1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60",
+          "seasonal_phase": "80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7",
+          "who_roles": "4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154",
+          "zero_vs_null": "d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd"
+        }
+      },
+      "returned_cohorts": [
+        "authorized_customer_agent",
+        "authorized_customer_agent",
+        "authorized_customer_agent",
+        "authorized_customer_agent",
+        "authorized_customer_agent"
+      ]
+    },
+    "02_iso8583_probe": {
+      "events": [
+        {
+          "event_ts": "2026-11-30T14:05:00.000Z",
+          "channel": "iso8583_ecom",
+          "step_code": "card_auth",
+          "pos_mode": "81_ecom",
+          "amount_usd": 0.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:05:00.095Z",
+          "channel": "iso8583_ecom",
+          "step_code": "card_auth",
+          "pos_mode": "81_ecom",
+          "amount_usd": 0.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:05:00.197Z",
+          "channel": "iso8583_ecom",
+          "step_code": "card_auth",
+          "pos_mode": "81_ecom",
+          "amount_usd": 0.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:05:00.302Z",
+          "channel": "iso8583_ecom",
+          "step_code": "card_auth",
+          "pos_mode": "81_ecom",
+          "amount_usd": 0.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:05:00.410Z",
+          "channel": "iso8583_ecom",
+          "step_code": "card_auth",
+          "pos_mode": "81_ecom",
+          "amount_usd": 0.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:05:00.515Z",
+          "channel": "iso8583_ecom",
+          "step_code": "card_auth",
+          "pos_mode": "81_ecom",
+          "amount_usd": 0.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:05:00.620Z",
+          "channel": "iso8583_ecom",
+          "step_code": "card_auth",
+          "pos_mode": "81_ecom",
+          "amount_usd": 489.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:05:00.725Z",
+          "channel": "iso8583_ecom",
+          "step_code": "card_auth",
+          "pos_mode": "81_ecom",
+          "amount_usd": 612.0,
+          "dom_events": null
+        }
+      ],
+      "pooled_knn": [
+        {
+          "entity_id": "iso858_019",
+          "cohort": "iso8583_card_test_burst"
+        },
+        {
+          "entity_id": "iso858_030",
+          "cohort": "iso8583_card_test_burst"
+        },
+        {
+          "entity_id": "iso858_021",
+          "cohort": "iso8583_card_test_burst"
+        },
+        {
+          "entity_id": "iso858_010",
+          "cohort": "iso8583_card_test_burst"
+        },
+        {
+          "entity_id": "iso858_011",
+          "cohort": "iso8583_card_test_burst"
+        }
+      ],
+      "core_btr": {
+        "status": "OK",
+        "admitted_sense_count": 5,
+        "tau_cutoff": 0.6979,
+        "count": 5,
+        "matches": [
+          {
+            "entity_id": "iso858_016",
+            "rrf_score": 0.015395,
+            "weighted_cosine": 0.982,
+            "lens_contributions": {
+              "zero_vs_null": 1.0,
+              "how_scale": 0.9673,
+              "who_roles": 1.0,
+              "role_value_binding": 0.9998,
+              "seasonal_phase": -0.1333
+            }
+          },
+          {
+            "entity_id": "iso858_036",
+            "rrf_score": 0.014514,
+            "weighted_cosine": 0.9801,
+            "lens_contributions": {
+              "zero_vs_null": 1.0,
+              "how_scale": 0.9292,
+              "who_roles": 1.0,
+              "role_value_binding": 0.9997,
+              "seasonal_phase": 0.9136
+            }
+          },
+          {
+            "entity_id": "iso858_034",
+            "rrf_score": 0.0145,
+            "weighted_cosine": 0.9742,
+            "lens_contributions": {
+              "zero_vs_null": 1.0,
+              "how_scale": 0.9198,
+              "who_roles": 1.0,
+              "role_value_binding": 0.9997,
+              "seasonal_phase": 0.4951
+            }
+          },
+          {
+            "entity_id": "iso858_060",
+            "rrf_score": 0.014316,
+            "weighted_cosine": 0.9641,
+            "lens_contributions": {
+              "zero_vs_null": 1.0,
+              "how_scale": 0.9979,
+              "who_roles": 0.8873,
+              "role_value_binding": 0.9677,
+              "seasonal_phase": 0.6971
+            }
+          },
+          {
+            "entity_id": "iso858_030",
+            "rrf_score": 0.014023,
+            "weighted_cosine": 0.965,
+            "lens_contributions": {
+              "zero_vs_null": 1.0,
+              "how_scale": 0.8767,
+              "who_roles": 1.0,
+              "role_value_binding": 0.9993,
+              "seasonal_phase": 0.8039
+            }
+          }
+        ],
+        "lens_hashes": {
+          "how_scale": "7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a",
+          "role_value_binding": "1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60",
+          "seasonal_phase": "80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7",
+          "who_roles": "4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154",
+          "zero_vs_null": "d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd"
+        }
+      },
+      "returned_cohorts": [
+        "iso8583_card_test_burst",
+        "iso8583_card_test_burst",
+        "iso8583_card_test_burst",
+        "iso8583_card_test_burst",
+        "iso8583_card_test_burst"
+      ]
+    },
+    "03_scarce_sync": {
+      "events": [
+        {
+          "event_ts": "2026-11-30T14:10:00.000Z",
+          "channel": "api_gateway",
+          "step_code": "token_refresh",
+          "pos_mode": "90_api",
+          "amount_usd": 0.0,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:10:00.110Z",
+          "channel": "api_gateway",
+          "step_code": "acct_summary",
+          "pos_mode": "90_api",
+          "amount_usd": null,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:10:00.220Z",
+          "channel": "api_gateway",
+          "step_code": "acct_summary",
+          "pos_mode": "90_api",
+          "amount_usd": null,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:10:00.335Z",
+          "channel": "api_gateway",
+          "step_code": "acct_summary",
+          "pos_mode": "90_api",
+          "amount_usd": null,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:10:00.445Z",
+          "channel": "api_gateway",
+          "step_code": "acct_summary",
+          "pos_mode": "90_api",
+          "amount_usd": null,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:10:00.560Z",
+          "channel": "api_gateway",
+          "step_code": "acct_summary",
+          "pos_mode": "90_api",
+          "amount_usd": null,
+          "dom_events": 0.0
+        }
+      ],
+      "pooled_knn": [
+        {
+          "entity_id": "scarce_003",
+          "cohort": "scarce_open_banking_sync"
+        },
+        {
+          "entity_id": "author_030",
+          "cohort": "authorized_customer_agent"
+        },
+        {
+          "entity_id": "author_073",
+          "cohort": "authorized_customer_agent"
+        },
+        {
+          "entity_id": "author_035",
+          "cohort": "authorized_customer_agent"
+        },
+        {
+          "entity_id": "scarce_011",
+          "cohort": "scarce_open_banking_sync"
+        }
+      ],
+      "core_btr": {
+        "status": "OK",
+        "admitted_sense_count": 5,
+        "tau_cutoff": 0.6979,
+        "count": 1,
+        "matches": [
+          {
+            "entity_id": "scarce_009",
+            "rrf_score": 0.01416,
+            "weighted_cosine": 0.7176,
+            "lens_contributions": {
+              "zero_vs_null": 0.9975,
+              "how_scale": 1.0,
+              "who_roles": 0.821,
+              "role_value_binding": -0.0614,
+              "seasonal_phase": -0.4292
+            }
+          }
+        ],
+        "lens_hashes": {
+          "how_scale": "7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a",
+          "role_value_binding": "1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60",
+          "seasonal_phase": "80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7",
+          "who_roles": "4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154",
+          "zero_vs_null": "d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd"
+        }
+      },
+      "returned_cohorts": [
+        "scarce_open_banking_sync"
+      ]
+    },
+    "04_disguised_ato": {
+      "events": [
+        {
+          "event_ts": "2026-11-30T14:15:00.000Z",
+          "channel": "web_chrome",
+          "step_code": "login_mfa",
+          "pos_mode": "00_web",
+          "amount_usd": null,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:15:00.018Z",
+          "channel": "web_chrome",
+          "step_code": "acct_summary",
+          "pos_mode": "00_web",
+          "amount_usd": 0.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:16:04.200Z",
+          "channel": "web_chrome",
+          "step_code": "wire_payee",
+          "pos_mode": "00_web",
+          "amount_usd": null,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:16:04.215Z",
+          "channel": "web_chrome",
+          "step_code": "login_mfa",
+          "pos_mode": "00_web",
+          "amount_usd": 9850.0,
+          "dom_events": null
+        },
+        {
+          "event_ts": "2026-11-30T14:16:04.231Z",
+          "channel": "web_chrome",
+          "step_code": "acct_summary",
+          "pos_mode": "00_web",
+          "amount_usd": null,
+          "dom_events": 0.0
+        },
+        {
+          "event_ts": "2026-11-30T14:17:12.800Z",
+          "channel": "web_chrome",
+          "step_code": "wire_payee",
+          "pos_mode": "00_web",
+          "amount_usd": 12400.0,
+          "dom_events": null
+        }
+      ],
+      "pooled_knn": [
+        {
+          "entity_id": "iso858_001",
+          "cohort": "iso8583_card_test_burst"
+        },
+        {
+          "entity_id": "iso858_019",
+          "cohort": "iso8583_card_test_burst"
+        },
+        {
+          "entity_id": "iso858_047",
+          "cohort": "iso8583_card_test_burst"
+        },
+        {
+          "entity_id": "author_046",
+          "cohort": "authorized_customer_agent"
+        },
+        {
+          "entity_id": "iso858_021",
+          "cohort": "iso8583_card_test_burst"
+        }
+      ],
+      "core_btr": {
+        "status": "EMPTY_BELOW_CUTOFF",
+        "admitted_sense_count": 5,
+        "tau_cutoff": 0.6979,
+        "count": 0,
+        "matches": [],
+        "lens_hashes": {
+          "how_scale": "7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a",
+          "role_value_binding": "1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60",
+          "seasonal_phase": "80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7",
+          "who_roles": "4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154",
+          "zero_vs_null": "d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd"
+        }
+      },
+      "returned_cohorts": []
+    }
+  }
+}

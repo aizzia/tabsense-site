@@ -1,0 +1,189 @@
+{
+  "artifact_schema": "tabsense/sr11-7-audit/v1",
+  "engine": "core-btr",
+  "engine_version": "0.2.0",
+  "bundle_format": "core-btr/safe-bundle-v2",
+  "pickle_deserialization": "DISABLED (allow_pickle=False)",
+  "network_egress_policy": "PYTHON_SOCKET_GUARD_AF_INET_AF_INET6",
+  "data_handling": "Caller must minimize sensitive data; hashing is not anonymization.",
+  "bundle_sha256": "9a180e7f8b8013855c49dc7863ecbc49a07fd865edce644af0f706dfa2e65dca",
+  "schema_contract": {
+    "schema_sha256": "c48629a2a2a7db6f8252d5f0f8b0c61d049d76ba5044f35f3944ed7cd89be141",
+    "entity_col": "window_id",
+    "time_col": "event_ts",
+    "role_cols": [
+      "channel",
+      "step_code",
+      "pos_mode"
+    ],
+    "num_cols": [
+      "amount_usd",
+      "dom_events"
+    ],
+    "max_tokens": 80,
+    "min_tokens": 4,
+    "role_hash_bits": 32,
+    "num_medians": {
+      "amount_usd": 0.0,
+      "dom_events": 0.0
+    },
+    "num_iqrs": {
+      "amount_usd": 369.43329478532746,
+      "dom_events": 5.0
+    }
+  },
+  "differentiation_contract": {
+    "admitted_lenses": [
+      "zero_vs_null",
+      "how_scale",
+      "who_roles",
+      "role_value_binding",
+      "seasonal_phase"
+    ],
+    "admitted_count": 5,
+    "rejected_lenses": {
+      "cadence_rhythm": "REDUNDANT_WITH_zero_vs_null (|rho|=0.788 > 0.6)",
+      "extrema_lifecycle": "REDUNDANT_WITH_zero_vs_null (|rho|=0.681 > 0.6)",
+      "ordered_transitions": "REDUNDANT_WITH_zero_vs_null (|rho|=0.848 > 0.6)"
+    },
+    "max_pairwise_spearman_rho": 0.5243,
+    "spearman_ceiling": 0.6,
+    "min_senses_floor": 5,
+    "tau_cutoff": 0.6979,
+    "lens_weights": {
+      "how_scale": 0.2701,
+      "role_value_binding": 0.2159,
+      "seasonal_phase": 0.008,
+      "who_roles": 0.2299,
+      "zero_vs_null": 0.2761
+    },
+    "per_lens_veto_floors": {
+      "how_scale": 0.8386,
+      "role_value_binding": -0.5865,
+      "seasonal_phase": -1.0,
+      "who_roles": -0.8215,
+      "zero_vs_null": 0.9937
+    }
+  },
+  "frozen_lens_sha256": {
+    "how_scale": "7e8c480fdf843661b0b269e5cbbc49aa3575b2f7656ec5b7126b7591de81f72a",
+    "role_value_binding": "1e55dc6685b6b6605afd4958ec0beb70a4e40f2099e8798fe2fafb4922f1ea60",
+    "seasonal_phase": "80cbc16449b0886624ce9dbf4a93495cafe3109625d7f3258bd2f16d2a0b17b7",
+    "who_roles": "4a495323b62d5fd5c1e410ed27bb67b8f30d5a0bd7e27f5246c21d591c7c1154",
+    "zero_vs_null": "d83f3f31278c3f0106e51cd399ce31b252be4e22a4aed0cfa106ee9cf8bd25cd"
+  },
+  "indexed_entities": 123,
+  "verification_summary": {
+    "suite": "banking_auth_and_iso8583_v1",
+    "elapsed_seconds": 1.14,
+    "ordinary_requested": 400,
+    "ordinary_correct": 374,
+    "ordinary_missing_slots": 26,
+    "ordinary_empty_queries": 0,
+    "ordinary_correct_returned": "374/374",
+    "ordinary_returned_precision": 1.0,
+    "ordinary_false_hits": 0,
+    "scarce_gate": "5/5",
+    "novel_ato_refusal": "10/10",
+    "mean_live_cpu_ms": 7.591,
+    "p95_live_cpu_ms": 7.905,
+    "live_latency": {
+      "samples": 60,
+      "mean_ms": 7.591,
+      "median_ms": 7.588,
+      "p95_ms": 7.905,
+      "p99_ms": 8.021,
+      "raw_ms": [
+        7.606125,
+        7.392791,
+        7.441459,
+        7.663458,
+        7.837208,
+        7.399875,
+        7.845333,
+        7.834,
+        7.431167,
+        7.647875,
+        7.68225,
+        7.744167,
+        7.851167,
+        7.504,
+        7.53775,
+        7.684875,
+        7.381833,
+        7.7125,
+        7.965917,
+        7.475,
+        7.812708,
+        7.455459,
+        7.894875,
+        7.458042,
+        7.569208,
+        7.353666,
+        7.253791,
+        7.723375,
+        7.796208,
+        7.802458,
+        7.382666,
+        7.5515,
+        7.359625,
+        7.747292,
+        7.526792,
+        7.463209,
+        7.366417,
+        7.22475,
+        7.297583,
+        7.71125,
+        7.2095,
+        7.90175,
+        7.756292,
+        7.530958,
+        7.522417,
+        7.579125,
+        7.3,
+        7.626041,
+        7.674,
+        7.637458,
+        7.245,
+        7.506333,
+        7.269833,
+        7.698709,
+        7.39275,
+        7.976292,
+        7.5975,
+        7.674917,
+        7.873166,
+        8.086167
+      ],
+      "repeats_per_window": 10,
+      "warmups_per_window": 3,
+      "windows": [
+        {
+          "cohort": "authorized_customer_agent",
+          "entity": "author_008"
+        },
+        {
+          "cohort": "corporate_zba_sweep",
+          "entity": "corpor_001"
+        },
+        {
+          "cohort": "human_retail_session",
+          "entity": "human__013"
+        },
+        {
+          "cohort": "iso8583_card_test_burst",
+          "entity": "iso858_009"
+        },
+        {
+          "cohort": "novel_disguised_ato_dropout",
+          "entity": "novel__000"
+        },
+        {
+          "cohort": "scarce_open_banking_sync",
+          "entity": "scarce_000"
+        }
+      ],
+      "top_k": 10
+    }
+  }
+}
