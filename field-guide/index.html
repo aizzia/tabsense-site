@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>35 questions from the gate | TabSense Field Guide v0.1</title>
+  <meta name="description" content="What helps when requests arrive faster than a service can respond? Explore 35 TabSense experiments on overload, queues, recovery and priority traffic." />
+  <link rel="canonical" href="https://tabsense.io/field-guide/" />
+  <link rel="stylesheet" href="/site.css" />
+  <link rel="stylesheet" href="guide.css" />
+  <script src="guide.js" defer></script>
+</head>
+<body data-theme="slate" id="top">
+  <a class="skip" href="#questions">Skip to questions</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/" aria-label="TabSense core-btr home">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M2 7h28M2 15h12c8 0 8 10 16 10M13 15c8 0 9-8 15-8M2 23h10" stroke="currentColor" stroke-width="3.2"/>
+        </svg>
+        TabSense <span>/ core-btr</span>
+      </a>
+      <a class="home" href="/">← Home</a>
+      <button class="theme-btn" id="theme" hidden>Paper view</button>
+    </div>
+  </header>
+  <main class="container">
+    <div class="opening">
+      <div>
+        <span class="eyebrow">TabSense Field Guide <span>/</span> v0.1</span>
+        <h1>35 questions <em>from the gate</em></h1>
+        <p class="lead">When requests arrive faster than a service can respond, who gets through? We tested what happens when you add capacity, delay a request or give someone priority.</p>
+        <p class="scope-line">Controlled tests and offline replays · December 2026</p>
+        <a href="#methods">How to read the evidence ↓</a>
+      </div>
+      <figure>
+        <div class="label">Experiment 09 &nbsp; / &nbsp; Local HTTP test</div>
+        <figcaption>Does another worker help?</figcaption>
+        <p>Replies in under 150 ms per 400 requests</p>
+        <div class="legend"><span>One worker</span><span>With a spare</span></div>
+        <div class="plot">
+          <strong>Only local processing is slow</strong>
+          <div><span style="width:20.75%"></span><b>83</b></div>
+          <div><span style="width:97%"></span><b>388</b></div>
+          <strong>Both stages are slow</strong>
+          <div><span style="width:10%"></span><b>40</b></div>
+          <div><span style="width:10%"></span><b>40</b></div>
+        </div>
+        <a href="#q09">See where the queue went →</a>
+      </figure>
+    </div>
+    <div class="directory" id="questions">
+      <nav aria-label="Topics" class="topics">
+        <span class="label">Browse by topic</span>
+        <a href="#warning"><span>01–07</span> Early warning</a>
+        <a href="#capacity"><span>08–14</span> Queues &amp; capacity</a>
+        <a href="#recovery"><span>15–19</span> Feedback &amp; recovery</a>
+        <a href="#timing"><span>20–26</span> Timing &amp; cost</a>
+        <a href="#priority"><span>27–31</span> Waiting &amp; priority</a>
+        <a href="#evidence"><span>32–35</span> Trusting the signals</a>
+        <a href="#methods">How we tested</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+      <div class="answers">
+        <div class="tools" hidden>
+          <label for="query">Search the guide</label>
+          <input type="search" id="query" autocomplete="off" placeholder="Try “overload”, “handoff” or “35”" />
+          <div class="controls">
+            <span role="status" id="status">35 questions</span>
+            <button type="button" id="reset" hidden>Clear search</button>
+            <button type="button" id="expand">Expand all</button>
+          </div>
+        </div>
+        <section id="warning">
+          <h2>Early warning</h2>
+          <details id="q01" open>
+            <summary><span>01</span>Can we see overload coming?</summary>
+            <div class="answer">
+              <p><strong>Sometimes. The simplest useful signal was how closely requests arrived on the same route.</strong></p>
+              <p>Across 966,990 IBM registry arrivals, route timing warned within the second before 1,451 of 4,077 simulated overload episodes. Only 8.3% of its alarms landed in those windows. It beat the core-btr warning rules, but most alarms still missed the target.</p>
+              <p>Treat a warning as a reason to look closer. Measure false alarms before letting it divert traffic.</p>
+              <div class="source"><span>Experiment 01 · IBM trace · Simulated service</span><a href="#q01" aria-label="Link to question 01">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q02">
+            <summary><span>02</span>Why does core-btr sometimes return no match?</summary>
+            <div class="answer">
+              <p><strong>Different views of the same request can point to different examples. The default rule needs one example that clears every required check.</strong></p>
+              <p>On shared routes, 71.71% of eligible queries returned no match. Recalibrating the cutoffs reduced that share to 20.36%, but the trace had no labels to tell us whether the extra matches were correct.</p>
+              <p>Keep “no match” distinct from “unsafe” and “overloaded.”</p>
+              <div class="source"><span>Experiment 02 · IBM trace · Simulated service</span><a href="#q02" aria-label="Link to question 02">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q03">
+            <summary><span>03</span>Would accepting partial agreement improve early warning?</summary>
+            <div class="answer">
+              <p><strong>More matches actually came with fewer early warnings in this replay.</strong></p>
+              <p>At 80% weighted agreement, the shared-route rule matched 539,935 additional windows compared with unanimity. It issued 899 more alarms yet warned about 412 fewer overload episodes.</p>
+              <p>Score a detector by the events it warns about in time. Match counts alone can reward the wrong change.</p>
+              <div class="source"><span>Experiment 03 · IBM trace · Simulated service</span><a href="#q03" aria-label="Link to question 03">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q04">
+            <summary><span>04</span>Should the same rule detect pressure and choose what to divert?</summary>
+            <div class="answer">
+              <p><strong>Separate the decisions. Once a warning fires, choosing the request that triggered it is a useful baseline.</strong></p>
+              <p>With the same 10,171 opportunities, 80% agreement beat unanimous agreement by 89 replies within one second. Diverting the triggering request beat the 80% rule by 114. We modeled the cost and outcome of review.</p>
+              <p>Compare routing policies at identical decision times so an earlier alarm cannot take credit for a better choice.</p>
+              <div class="source"><span>Experiment 04 · IBM trace · Simulated service</span><a href="#q04" aria-label="Link to question 04">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q05">
+            <summary><span>05</span>Can changes in several signals reveal a surge sooner?</summary>
+            <div class="answer">
+              <p><strong>Our three-signal test, TriDelta, missed most sustained overload episodes.</strong></p>
+              <p>On shared routes, combining the signals with a measure of how far they drifted apart warned of 70 of 737 episodes. A simpler gate-wide rate limiter called a token bucket warned of 266.</p>
+              <p>Benchmark a new warning against a simple rate or queue rule on the same arrivals.</p>
+              <div class="source"><span>Experiment 05 · IBM trace · Simulated service</span><a href="#q05" aria-label="Link to question 05">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q06">
+            <summary><span>06</span>What if half the monitoring results go missing?</summary>
+            <div class="answer">
+              <p><strong>The monitor can go quiet while traffic stays exactly the same.</strong></p>
+              <p>With all results visible, the gate-wide detector warned of 73 of 737 sustained episodes. Hiding half at random cut that to an average of 1.9. Hiding whole seconds of results instead left 24.4 on average.</p>
+              <p>Track missing observations alongside alarm counts. Silence can mean the detector has lost its inputs.</p>
+              <div class="source"><span>Experiment 06 · IBM trace · Simulated service</span><a href="#q06" aria-label="Link to question 06">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q07">
+            <summary><span>07</span>Is it enough to know what percentage of observations arrived?</summary>
+            <div class="answer">
+              <p><strong>No. The order of missing results determines whether a detector has enough recent history.</strong></p>
+              <p>With half the scores visible, alternating blocks of 16 visible and 16 hidden preserved 39.15% of four-result histories. Random placement preserved 6.02%. The warning advantage disappeared when we equalized alarm counts.</p>
+              <p>Measure consecutive usable observations and the alarm budget as well as coverage.</p>
+              <div class="source"><span>Experiment 07 · IBM trace · Simulated service</span><a href="#q07" aria-label="Link to question 07">Link to answer</a></div>
+            </div>
+          </details>
+        </section>
+        <section id="capacity">
+          <h2>Queues &amp; capacity</h2>
+          <details id="q08">
+            <summary><span>08</span>Where are requests actually waiting?</summary>
+            <div class="answer">
+              <p><strong>Measure the listener queue, active requests, the age of the oldest request and when each request crosses into the downstream service.</strong></p>
+              <p>Active counts and age rose during both local and downstream pauses. Adding the handoff timestamp helped identify the delayed stage in all 60 trials where a pause affected traffic. These were controlled tests on one Mac.</p>
+              <p>Record the boundary crossings. A slow response alone cannot identify the queue.</p>
+              <div class="source"><span>Experiment 08 · Controlled HTTP test · Synthetic traffic</span><a href="#q08" aria-label="Link to question 08">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q09">
+            <summary><span>09</span>Why not just open another booth?</summary>
+            <div class="answer">
+              <p><strong>An extra worker helps when it can reach the bottleneck. Otherwise the queue can move downstream.</strong></p>
+              <p>With only local processing slow, a spare triggered by queue depth lifted timely replies from 83 to 388 per 400 requests. When both stages were slow, both policies delivered 40. Every request eventually succeeded.</p>
+              <p>Count complete replies before the deadline, including time spent downstream.</p>
+              <div class="source"><span>Experiment 09 · Controlled HTTP test · Synthetic traffic</span><a href="#q09" aria-label="Link to question 09">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q10">
+            <summary><span>10</span>Can one spare worker follow a moving bottleneck?</summary>
+            <div class="answer">
+              <p><strong>Yes, but arriving at the right place can still be too late.</strong></p>
+              <p>The spare followed all 16 changes. At 40 requests per second, all 640 requests under adaptive placement finished within the deadline. At 60 per second, 440 of 960 did.</p>
+              <p>Measure whether the worker clears the backlog in time as well as whether it moves correctly.</p>
+              <div class="source"><span>Experiment 10 · Controlled HTTP test · Synthetic traffic</span><a href="#q10" aria-label="Link to question 10">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q11">
+            <summary><span>11</span>Would a faster decision make up for limited capacity?</summary>
+            <div class="answer">
+              <p><strong>Only when enough service capacity remains to use the time saved.</strong></p>
+              <p>When the bottleneck moved downstream, faster decisions shortened waits but rescued no deadlines at the original service rate. After we sped up downstream service, the same decision change rescued 102 of 476 requests.</p>
+              <p>Vary decision speed and service capacity independently before paying for either.</p>
+              <div class="source"><span>Experiment 11 · Controlled HTTP test · Synthetic traffic</span><a href="#q11" aria-label="Link to question 11">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q12">
+            <summary><span>12</span>Who pays when we defer some requests?</summary>
+            <div class="answer">
+              <p><strong>The people waiting can absorb a large delay even as the overall score improves.</strong></p>
+              <p>Limiting active work to three requests produced 449 more timely replies than admitting everyone immediately. Under that cap, 272 requests took at least a second. The clock kept running during deferral.</p>
+              <p>Report the longest waits alongside the number of deadlines met.</p>
+              <div class="source"><span>Experiment 12 · Controlled HTTP test · Synthetic traffic</span><a href="#q12" aria-label="Link to question 12">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q13">
+            <summary><span>13</span>Can we prevent deferred work from waiting forever?</summary>
+            <div class="answer">
+              <p><strong>Limiting how often another request can jump ahead helps. It cannot make an oversized queue drain fast enough.</strong></p>
+              <p>With 48 waiting places and priority enabled, every accepted request in the scored middle of the streams had already missed 150 ms before service began. Two waiting places worked better but failed the test when the bottleneck moved.</p>
+              <p>Limit overtaking and check how much time a request has left when it reaches service.</p>
+              <div class="source"><span>Experiment 13 · Controlled HTTP test · Synthetic traffic</span><a href="#q13" aria-label="Link to question 13">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q14">
+            <summary><span>14</span>Can the gate predict whether it can keep its next promise?</summary>
+            <div class="answer">
+              <p><strong>It estimated risk, but checking for a free place worked better here.</strong></p>
+              <p>At 60 offers per second, five active places and no waiting delivered 2,073 of 2,400 offers on time. The forecast delivered 1,893. Both policies refused some work.</p>
+              <p>Count every arrival. Reporting only accepted requests can hide the cost of a cautious policy.</p>
+              <div class="source"><span>Experiment 14 · Controlled HTTP test · Synthetic traffic</span><a href="#q14" aria-label="Link to question 14">Link to answer</a></div>
+            </div>
+          </details>
+        </section>
+        <section id="recovery">
+          <h2>Feedback &amp; recovery</h2>
+          <details id="q15">
+            <summary><span>15</span>Would a small buffer between services smooth things out?</summary>
+            <div class="answer">
+              <p><strong>The buffer changed what the controller could see. In one configuration it sent the spare the wrong way.</strong></p>
+              <p>With a steady downstream bottleneck, unrestricted handoff sent all 800 spare assignments downstream. One waiting place with explicit feedback sent zero. The visible line had formed upstream.</p>
+              <p>Check whether feedback hides the queue that needs help. Here “spare” means an actual shared worker.</p>
+              <div class="source"><span>Experiment 15 · Controlled HTTP test · Synthetic traffic</span><a href="#q15" aria-label="Link to question 15">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q16">
+            <summary><span>16</span>Why can a service stay slow after demand drops?</summary>
+            <div class="answer">
+              <p><strong>A feedback loop can keep reinforcing its last decision after the original pressure has eased.</strong></p>
+              <p>Across ten tested rates from 27 to 44 requests per second, the controller met all 2,808 scored deadlines as demand rose and none at the same rates on the way down. Unrestricted handoff met them in both directions.</p>
+              <p>Test recovery from saturation. A fresh start at the same rate can conceal the problem.</p>
+              <div class="source"><span>Experiment 16 · Controlled HTTP test · Synthetic traffic</span><a href="#q16" aria-label="Link to question 16">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q17">
+            <summary><span>17</span>How small a nudge can restart service?</summary>
+            <div class="answer">
+              <p><strong>Briefly assigning the spare downstream helped the controller recover at constant demand.</strong></p>
+              <p>At 30 requests per second, a single 25 ms command sometimes worked. A 125 ms pulse was the shortest tested duration that passed at every tested starting offset in both stages of the experiment. All 24 runs without intervention stayed stuck.</p>
+              <p>Those durations belong to this workload. Test different starting times before choosing a recovery rule.</p>
+              <div class="source"><span>Experiment 17 · Controlled HTTP test · Synthetic traffic</span><a href="#q17" aria-label="Link to question 17">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q18">
+            <summary><span>18</span>Can the gate stop the intervention as soon as it works?</summary>
+            <div class="answer">
+              <p><strong>We could release the spare earlier in half the trials by watching for two downstream starts.</strong></p>
+              <p>With a 125 ms cap, the rule recovered in all 16 trials, just like the fixed pulse. It stopped at 100 ms in eight trials. The average intervention fell to 112.5 ms with no measurable deadline advantage.</p>
+              <p>Measure the time it takes to notice the problem, too. The arrival counter delayed the trigger.</p>
+              <div class="source"><span>Experiment 18 · Controlled HTTP test · Synthetic traffic</span><a href="#q18" aria-label="Link to question 18">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q19">
+            <summary><span>19</span>Will the same recovery trick help under continuous overload?</summary>
+            <div class="answer">
+              <p><strong>Keeping the spare at a known, stationary bottleneck worked better than repeatedly sending it there for short bursts.</strong></p>
+              <p>At 60 offers per second, fixed downstream placement produced 50.8 timely replies per second. Repeated pulses produced 26.3. Even the better policy refused 1,467 of 9,600 scored offers.</p>
+              <p>Test sustained pressure separately from recovery after a drop in demand.</p>
+              <div class="source"><span>Experiment 19 · Controlled HTTP test · Synthetic traffic</span><a href="#q19" aria-label="Link to question 19">Link to answer</a></div>
+            </div>
+          </details>
+        </section>
+        <section id="timing">
+          <h2>Timing &amp; cost</h2>
+          <details id="q20">
+            <summary><span>20</span>How do we know where the bottleneck moved?</summary>
+            <div class="answer">
+              <p><strong>Time how long local work waits while the downstream handoff is full. The longest visible queue can be misleading.</strong></p>
+              <p>At 60 requests per second, the handoff rule followed all 48 changes and delivered 50.34 timely replies per second. The better fixed placement delivered 27.62 and the longer-queue rule delivered 27.80 with the same staffing.</p>
+              <p>Start the clock when work is blocked, even if processing has yet to begin.</p>
+              <div class="source"><span>Experiment 20 · Controlled HTTP test · Synthetic traffic</span><a href="#q20" aria-label="Link to question 20">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q21">
+            <summary><span>21</span>How short a slowdown is worth following?</summary>
+            <div class="answer">
+              <p><strong>In this setup, 350 ms was the shortest tested change that consistently justified moving the spare and moving it back.</strong></p>
+              <p>At 250 ms the rule gained 81 timely replies during the disturbances, then lost 101 in the following second. We could measure duration afterward, but the gate could not know it in advance.</p>
+              <p>Include recovery in the score. Waiting 350 ms to make a decision would itself exceed the request deadline.</p>
+              <div class="source"><span>Experiment 21 · Controlled HTTP test · Synthetic traffic</span><a href="#q21" aria-label="Link to question 21">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q22">
+            <summary><span>22</span>Can we avoid reacting to a slowdown that has already passed?</summary>
+            <div class="answer">
+              <p><strong>Checking whether the handoff was still blocked reduced late moves, but the check could itself go stale.</strong></p>
+              <p>Across 48 short downstream disturbances, late moves dropped from 43 to 31. The gate lost one timely reply during the disturbances and gained 46 in the next second. The candidate missed two of 15 performance checks.</p>
+              <p>Record when a decision takes effect as well as when the observation was made.</p>
+              <div class="source"><span>Experiment 22 · Controlled HTTP test · Synthetic traffic</span><a href="#q22" aria-label="Link to question 22">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q23">
+            <summary><span>23</span>Should we check again just before moving the worker?</summary>
+            <div class="answer">
+              <p><strong>A last check helped most during recovery. It also had costs elsewhere.</strong></p>
+              <p>Compared with checking only at observation, late moves fell from 37 to 23 in 48 short downstream changes. Of 70 extra timely replies, 66 came during recovery. Three of 19 performance checks fell short.</p>
+              <p>Keep the original rule as a comparison until the extra check works across all required conditions.</p>
+              <div class="source"><span>Experiment 23 · Controlled HTTP test · Synthetic traffic</span><a href="#q23" aria-label="Link to question 23">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q24">
+            <summary><span>24</span>How much CPU does a second check cost?</summary>
+            <div class="answer">
+              <p><strong>We measured about 27.6 microseconds of extra CPU per scheduled check in the combined client and controller process.</strong></p>
+              <p>Across 26,880 checks running in shadow mode, the process used 0.741 extra CPU-seconds. That includes timer, lock and bookkeeping costs. It does not measure added network latency.</p>
+              <p>Measure the actual implementation and report controller cost separately from end-to-end delay.</p>
+              <div class="source"><span>Experiment 24 · Controlled HTTP test · Synthetic traffic</span><a href="#q24" aria-label="Link to question 24">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q25">
+            <summary><span>25</span>Can we save CPU by checking less often?</summary>
+            <div class="answer">
+              <p><strong>Yes for the controller. The savings did not carry through to the whole system in our repeat.</strong></p>
+              <p>Checking only on entry saved 36.63% of controller CPU. Across 128 streams the measured system used 3.35% more CPU and returned 129 fewer timely replies. Both system-wide differences remained uncertain.</p>
+              <p>The repeat preserved 113 completed streams and resumed the last 15. We kept every scheduled check as the reference.</p>
+              <div class="source"><span>Experiment 25R · Resumed repeat · Controlled HTTP test · Synthetic traffic</span><a href="#q25" aria-label="Link to question 25">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q26">
+            <summary><span>26</span>Could a busy host delay both requests and decisions?</summary>
+            <div class="answer">
+              <p><strong>Yes. Independent clocks showed several components falling behind together.</strong></p>
+              <p>In 12 of 16 missed decision slots, request launch and two independent timers were also late. The four delays overlapped by 27 to 71 ms. This pattern points to shared scheduling delays without identifying a specific operating-system cause.</p>
+              <p>Keep the missed slots in the audit. Compare independent timers before attributing every delay to the gate.</p>
+              <div class="source"><span>Experiment 26 · Controlled HTTP test · Synthetic traffic</span><a href="#q26" aria-label="Link to question 26">Link to answer</a></div>
+            </div>
+          </details>
+        </section>
+        <section id="priority">
+          <h2>Waiting &amp; priority</h2>
+          <details id="q27">
+            <summary><span>27</span>Would waiting just a millisecond smooth a traffic peak?</summary>
+            <div class="answer">
+              <p><strong>Every blanket wait we tested reduced the number of timely replies.</strong></p>
+              <p>With five active places and one waiting place, even a 1 ms hold lost 267 to 270 timely replies across 161,280 offers in the fixed service replay. Longer holds lost more. The deadline ran from client launch.</p>
+              <p>Compare with immediate admission and count the requests displaced by each new admission.</p>
+              <div class="source"><span>Experiment 27 · Offline replay · Synthetic traffic</span><a href="#q27" aria-label="Link to question 27">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q28">
+            <summary><span>28</span>What if we delay only closely spaced arrivals?</summary>
+            <div class="answer">
+              <p><strong>Selective waiting shifted who got through. Total timely replies still fell.</strong></p>
+              <p>A selective 10 ms wait gained 37 timely replies among close arrivals and cost 42 elsewhere. That left five fewer timely responses across 161,280 offers.</p>
+              <p>If the goal is to favor particular work, state that goal explicitly and account for the cost to everyone else.</p>
+              <div class="source"><span>Experiment 28 · Offline replay · Synthetic traffic</span><a href="#q28" aria-label="Link to question 28">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q29">
+            <summary><span>29</span>Can priority traffic get better service without starving the rest?</summary>
+            <div class="answer">
+              <p><strong>We improved service for tagged requests, but an average safeguard missed a longer run of ordinary failures.</strong></p>
+              <p>With synthetic priority labels, the average ordinary service loss stayed below one percentage point. A stretch with no timely ordinary reply still grew longer.</p>
+              <p>Track consecutive misses for each class. An acceptable average can hide a local failure.</p>
+              <div class="source"><span>Experiment 29 · Offline replay · Synthetic traffic</span><a href="#q29" aria-label="Link to question 29">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q30">
+            <summary><span>30</span>Is one successful reply enough to restore priority?</summary>
+            <div class="answer">
+              <p><strong>A reply can arrive after a refusal even though the work started before it.</strong></p>
+              <p>Waiting for an ordinary on-time completion fixed one known failure, but a different failure appeared. The rule allowed an older request already in flight to supply the evidence.</p>
+              <p>Check when the successful request entered service relative to the latest refusal.</p>
+              <div class="source"><span>Experiment 30 · Offline replay · Synthetic traffic</span><a href="#q30" aria-label="Link to question 30">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q31">
+            <summary><span>31</span>What would count as stronger evidence of recovery?</summary>
+            <div class="answer">
+              <p><strong>Require a new ordinary request to enter after the latest refusal and finish on time before restoring priority waiting.</strong></p>
+              <p>The rule fixed both known cases. On the primary recording, with 10% tagged priority, the rule gained 409 timely priority replies and lost 429 ordinary ones versus immediate admission. Changing labels or service timing exposed additional gaps.</p>
+              <p>Test both classes under several assignments. One successful replay cannot establish freedom from starvation.</p>
+              <div class="source"><span>Experiment 31 · Offline replay · Synthetic traffic</span><a href="#q31" aria-label="Link to question 31">Link to answer</a></div>
+            </div>
+          </details>
+        </section>
+        <section id="evidence">
+          <h2>Trusting the signals</h2>
+          <details id="q32">
+            <summary><span>32</span>How quickly can a recovery signal go stale?</summary>
+            <div class="answer">
+              <p><strong>A recent reply may describe conditions that no longer exist.</strong></p>
+              <p>In 24 of 29 priority admissions linked to ordinary service gaps, the last qualifying success came from work admitted before the service changed. The gate had received no new refusal or deadline warning before committing.</p>
+              <p>Keep the admission and completion timestamps together. The age of the receipt tells only part of the story.</p>
+              <div class="source"><span>Experiment 32 · Offline replay · Synthetic traffic</span><a href="#q32" aria-label="Link to question 32">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q33">
+            <summary><span>33</span>Can the gate spot trouble from the spacing between replies?</summary>
+            <div class="answer">
+              <p><strong>The signal produced too many false alarms and gave little time to act.</strong></p>
+              <p>Only 9.4% of warnings identified the target change. Just nine of the 29 admissions linked to ordinary gaps received a warning, each less than a millisecond before commitment. We observed the signal without blocking traffic.</p>
+              <p>Check useful lead time and the cost of intervening on a false alarm.</p>
+              <div class="source"><span>Experiment 33 · Offline replay · Synthetic traffic</span><a href="#q33" aria-label="Link to question 33">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q34">
+            <summary><span>34</span>Would a faster warning from downstream solve the problem?</summary>
+            <div class="answer">
+              <p><strong>A faster link helps only after the downstream service has evidence to send.</strong></p>
+              <p>With a modeled 1 ms return delay, comparing stage processing times flagged 755 of 1,144 shifts but only six of 29 admissions linked to gaps. In 20 of 24 linked cases involving a shift, neither stage had yet finished work begun under the new conditions.</p>
+              <p>Separate the time needed to observe a change from the time needed to communicate it.</p>
+              <div class="source"><span>Experiment 34 · Offline replay · Synthetic traffic</span><a href="#q34" aria-label="Link to question 34">Link to answer</a></div>
+            </div>
+          </details>
+          <details id="q35">
+            <summary><span>35</span>Can the gate tell if a person is waiting?</summary>
+            <div class="answer">
+              <p><strong>Application and mandate checks helped distinguish interactive calls from background work in a simulation. One false presence claim still shows why totals can mislead.</strong></p>
+              <p>On 284,807 card timestamps with simulated labels, 50% of calls flagged by a presence claim were interactive. Checking application and mandate context raised that share to 62%. Reversing what the mandate codes meant drove it below 4%.</p>
+              <p>In a London replay, a background refresh claimed someone was waiting. Trusting that claim displaced the only timely reply in a run of ten background requests. Removing just that claim restored the reply. Both versions delivered 392 timely background replies in the block.</p>
+              <p>Across 100,590 replayed offers, checking context gained six timely interactive replies and lost two background replies versus immediate admission. An extra core-btr veto showed no consistent benefit. The identifiers and user intent were synthetic.</p>
+              <div class="source"><span>Experiment 35 · IBM replay · Synthetic identifiers</span><a href="#q35" aria-label="Link to question 35">Link to answer</a></div>
+            </div>
+          </details>
+        </section>
+        <section id="methods">
+          <h2>How we tested</h2>
+          <p>The gate is where a service decides whether a new request can enter, wait or be refused. These experiments study overload. The released core-btr engine compares event histories. The experimental policies described here are separate from that engine.</p>
+          <p><strong>01–07 · Recorded arrivals.</strong> We replayed <a href="https://www.usenix.org/conference/fast18/presentation/anwar">IBM Docker Registry traces</a> with simulated queues. The traces do not tell us when IBM was actually overloaded.</p>
+          <p><strong>08–26 · Controlled HTTP tests.</strong> We sent synthetic requests through local services and timed complete responses. In the deadline tests, success meant a full reply in under 150 ms from client launch. A refusal or late response counted as a miss.</p>
+          <p><strong>27–34 · Offline comparisons.</strong> We reused local recordings to compare alternative decisions on the same traffic. Experiments on priority used synthetic labels. Some replays held service opportunities fixed and others modeled changing service times.</p>
+          <p><strong>35 · Synthetic intent.</strong> We used whole-second timestamps from 284,807 card transactions for classification tests only. For service timing, we replayed 50,295 IBM requests against two service recordings. Neither source tells us who was waiting. We simulated that label separately from what the gate could see.</p>
+          <p>Each number identifies a research experiment. These workloads share observations and use different baselines. Results apply to the conditions described. They do not predict performance at a particular bank.</p>
+          <p><a href="/#offline">Try an offline core-btr audit</a> · <a href="#top">Back to top ↑</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="container site-footer">
+    <span>© 2026 Aizzia, LLC · TabSense Field Guide v0.1</span>
+    <a href="/">TabSense home</a>
+  </footer>
+</body>
+</html>
