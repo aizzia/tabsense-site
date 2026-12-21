@@ -482,3 +482,22 @@ summary { cursor: pointer; font-weight: 650; }
   .hero { grid-template-columns: 1fr; }
   .cli-pre { white-space: pre-wrap; }
 }
+
+.guide-link {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 6px 22px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.guide-link .label, .guide-link span:last-child { color: var(--accent); }
+.guide-link strong { color: var(--text); font-size: 17px; }
+.guide-link span:last-child { font-size: 22px; }
+.guide-link:hover { text-decoration: none; }
+.guide-link:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 920px) {
+  .guide-link { grid-template-columns: 1fr auto; max-width: 690px; margin: auto; }
+  .guide-link span:last-child { grid-area: 1 / 2 / 4 / 3; }
+}
